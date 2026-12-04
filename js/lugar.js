@@ -3,13 +3,13 @@
    window.LasRiberas.lugar.montar(el, { movimiento, densidad, webgl }) → { destruir() }
 
    Un recorrido en 3D que se mueve con el scroll: la cámara sale del
-   Cantábrico frente a Cabo Vidio, se acerca al faro y lo rodea, cruza la
+   Cantábrico frente a Cabo Vidío, se acerca al faro y lo rodea, cruza la
    rasa y baja a la finca, hasta quedar en el prado delante del bloque de
    apartamentos y del pabellón de la piscina, con el cabo al fondo.
    - Relieve MDT05/MDT25 y ortofoto PNOA del IGN (CC BY 4.0), edificios
      sobre su planta del Catastro, lugares de OpenStreetMap comprobados
      (scripts/lugar-datos.py).
-   - El faro de Cabo Vidio modelado (casa del torrero sobre su planta
+   - El faro de Cabo Vidío modelado (casa del torrero sobre su planta
      catastral y torre redonda con su linterna). De noche su haz gira con
      el ritmo de data/faro.json (lo escribe Web); si no está, giro lento
      neutro.
@@ -104,8 +104,8 @@
   function fraseCielo(f) {
     var s = sol(f), l = luna(f), h = horaLocal(f);
     if (s.alt > 0) return 'Ahora en Cudillero son las ' + h + ' y el sol está a ' + Math.round(s.alt) + '° sobre el horizonte, al ' + rumbo(s.az) + '. El faro descansa.';
-    if (s.alt > -6) return 'Ahora en Cudillero son las ' + h + ': ' + (s.az < 180 ? 'está amaneciendo' : 'está anocheciendo') + ' y el faro de Cabo Vidio ya gira.';
-    var txt = 'Ahora en Cudillero son las ' + h + ' y es de noche: el faro de Cabo Vidio barre el mar';
+    if (s.alt > -6) return 'Ahora en Cudillero son las ' + h + ': ' + (s.az < 180 ? 'está amaneciendo' : 'está anocheciendo') + ' y el faro de Cabo Vidío ya gira.';
+    var txt = 'Ahora en Cudillero son las ' + h + ' y es de noche: el faro de Cabo Vidío barre el mar';
     if (l.alt > 0 && l.luz > 0.03) txt += '; la luna, ' + nombreFase(l.fase) + ', está a ' + Math.round(l.alt) + '° al ' + rumbo(l.az);
     return txt + '.';
   }
@@ -278,7 +278,7 @@
     el.classList.add('lugar');
     el.innerHTML =
       '<div class="lugar__pista">' +
-        '<div class="lugar__escenario" role="img" aria-label="Recorrido en 3D desde el mar Cantábrico hasta Apartamentos Las Riberas, pasando por el faro de Cabo Vidio, con el relieve real y la luz de este momento">' +
+        '<div class="lugar__escenario" role="img" aria-label="Recorrido en 3D desde el mar Cantábrico hasta Apartamentos Las Riberas, pasando por el faro de Cabo Vidío, con el relieve real y la luz de este momento">' +
           '<img class="lugar__poster" alt="" decoding="async" src="' + BASE + 'vista-mar-1600.webp" srcset="' + BASE + 'vista-mar-960.webp 960w, ' + BASE + 'vista-mar-1600.webp 1600w" sizes="100vw">' +
           '<div class="lugar__rotulos" aria-hidden="true"></div>' +
           '<ol class="lugar__paradas"></ol>' +
@@ -289,12 +289,12 @@
       '</div>' +
       '<div class="lugar__planob">' +
         '<figure class="lugar__vista">' +
-          '<div class="lugar__marco"><img alt="El relieve real visto desde el mar: Cabo Vidio con su faro, la rasa costera y la sierra detrás" decoding="async" loading="lazy" src="' + BASE + 'vista-mar-960.webp" srcset="' + BASE + 'vista-mar-960.webp 960w, ' + BASE + 'vista-mar-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 66vw">' +
+          '<div class="lugar__marco"><img alt="El relieve real visto desde el mar: Cabo Vidío con su faro, la rasa costera y la sierra detrás" decoding="async" loading="lazy" src="' + BASE + 'vista-mar-960.webp" srcset="' + BASE + 'vista-mar-960.webp 960w, ' + BASE + 'vista-mar-1600.webp 1600w" sizes="(max-width: 820px) 100vw, 66vw">' +
           '<i class="lugar__noche" aria-hidden="true"></i><ul class="lugar__marcas" aria-hidden="true"></ul></div>' +
-          '<figcaption>Desde el mar: Cabo Vidio y su faro, la rasa y, detrás, la sierra. Dibujado con el relieve y la ortofoto del IGN.</figcaption>' +
+          '<figcaption>Desde el mar: Cabo Vidío y su faro, la rasa y, detrás, la sierra. Dibujado con el relieve y la ortofoto del IGN.</figcaption>' +
         '</figure>' +
         '<figure class="lugar__faro">' +
-          '<div class="lugar__marco lugar__marco--cuadro"><img alt="El faro de Cabo Vidio desde el aire: la casa del torrero y la torre redonda, al borde del acantilado" decoding="async" loading="lazy" src="' + BASE + 'plano-faro-600.webp" width="600" height="600">' +
+          '<div class="lugar__marco lugar__marco--cuadro"><img alt="El faro de Cabo Vidío desde el aire: la casa del torrero y la torre redonda, al borde del acantilado" decoding="async" loading="lazy" src="' + BASE + 'plano-faro-600.webp" width="600" height="600">' +
           '<i class="lugar__noche" aria-hidden="true"></i><ul class="lugar__marcas lugar__marcas--cuadro" data-l="marcasFaro" aria-hidden="true"></ul></div>' +
           '<figcaption>El faro, desde el aire (ortofoto PNOA).</figcaption>' +
         '</figure>' +
@@ -316,8 +316,8 @@
 
     /* ---------- paradas (las mismas en el 3D y en el plano) ---------- */
     var PARADAS = [
-      { desde: 0, t: 'Desde el mar', d: 'El Cantábrico delante; Cabo Vidio entra en el mar y, detrás, la sierra.' },
-      { desde: 0.24, t: 'El faro de Cabo Vidio', d: 'La torre redonda junto a la casa del torrero, al borde del acantilado. De noche, su haz barre el mar.' },
+      { desde: 0, t: 'Desde el mar', d: 'El Cantábrico delante; Cabo Vidío entra en el mar y, detrás, la sierra.' },
+      { desde: 0.24, t: 'El faro de Cabo Vidío', d: 'La torre redonda junto a la casa del torrero, al borde del acantilado. De noche, su haz barre el mar.' },
       { desde: 0.56, t: 'La rasa', d: 'Prados llanos entre el acantilado y la sierra: Oviñana a un lado, la playa de La Vallina al otro.' },
       { desde: 0.8, t: 'La finca', d: 'El bloque de apartamentos en L con su porche de madera y el pabellón de la piscina, mirando al prado.' },
     ];
@@ -869,7 +869,7 @@
         pabHalo.position.set(PB.cx, y0 + 1.4, PB.cz); pabHalo.scale.set(16, 9, 1); pabHalo.visible = false; finca.add(pabHalo);
       })();
 
-      /* --- el faro de Cabo Vidio: casa del torrero (Catastro) y torre redonda con linterna --- */
+      /* --- el faro de Cabo Vidío: casa del torrero (Catastro) y torre redonda con linterna --- */
       var faroG = new THREE.Group(); esc3.add(faroG);
       var casaFaro = m.edificios.filter(function (e) { return e.tipo === 'faro'; });
       var yT = Math.max(Fz.suelo, yDe(Fz.x, Fz.z));

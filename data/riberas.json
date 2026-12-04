@@ -4,15 +4,16 @@
   {
    "id": "mirador",
    "nombre": "Mirador",
+   "tab": "Mirador",
    "motor": "Apartamento Mirador",
    "foto": "mirador-salon",
    "fotoAlt": "Salón del Apartamento Mirador con sofá claro, mesa de comedor y ventanas con cortinas azules",
    "fotos": ["mirador-salon", "mirador-comedor", "mirador-cocina", "mirador-dormitorio", "mirador-bano", "mirador-salon-2", "mirador-mesa"],
-   "propio": "Vistas al faro de Cabo Vidio",
-   "texto": "Combina comodidad e impresionantes vistas al faro de Cabo Vidio. Cocina-salón comedor con sofá cama, un dormitorio con cama king-size y baño completo.",
+   "propio": "Vistas al mar Cantábrico",
+   "texto": "Combina comodidad e impresionantes vistas al mar Cantábrico. Cocina-salón comedor con sofá cama, un dormitorio con cama king-size y baño completo.",
    "cifras": [{"v": "4", "t": "personas"}, {"v": "1", "t": "dormitorio"}, {"v": "1", "t": "baño"}],
    "rasgos": [
-    {"icono": "faro", "nombre": "Vistas al faro", "detalle": "El de Cabo Vidio, el de su logo"},
+    {"icono": "ola", "nombre": "Vistas al mar Cantábrico", "detalle": null},
     {"icono": "cama", "nombre": "Cama king-size", "detalle": "O dos individuales"},
     {"icono": "sofa", "nombre": "Sofá cama", "detalle": "En la cocina-salón comedor"},
     {"icono": "ducha", "nombre": "Baño completo", "detalle": null}
@@ -21,23 +22,25 @@
   {
    "id": "familiar",
    "nombre": "Familiar",
+   "tab": "Familiar",
    "motor": "Apartamento Familiar",
    "foto": "familiar-salon",
    "fotoAlt": "Salón del Apartamento Familiar con sofá, televisión y un ventanal al prado",
    "fotos": ["familiar-salon", "familiar-cocina", "familiar-cocina-2", "familiar-dormitorio", "familiar-bano", "familiar-bano-2", "familiar-cocina-3"],
    "propio": "Dos baños, uno en suite",
-   "texto": "Para una estancia en familia: dos habitaciones amplias, dos baños (uno en suite) y cocina-salón comedor con sofá cama. Vistas al mar Cantábrico y al faro de Cabo Vidio.",
+   "texto": "Para una estancia en familia: dos habitaciones amplias, dos baños (uno en suite) y cocina-salón comedor con sofá cama. Vistas al mar Cantábrico y al faro de Cabo Vidío.",
    "cifras": [{"v": "6", "t": "personas"}, {"v": "2", "t": "dormitorios"}, {"v": "2", "t": "baños"}],
    "rasgos": [
     {"icono": "ducha", "nombre": "Dos baños", "detalle": "Uno de ellos en suite"},
     {"icono": "cama", "nombre": "Dos dormitorios amplios", "detalle": "Cama king o camas separadas"},
     {"icono": "sofa", "nombre": "Sofá cama", "detalle": "En la cocina-salón comedor"},
-    {"icono": "ola", "nombre": "Vistas al mar y al faro", "detalle": "El Cantábrico y Cabo Vidio"}
+    {"icono": "ola", "nombre": "Vistas al mar y al faro", "detalle": "El Cantábrico y Cabo Vidío"}
    ]
   },
   {
    "id": "deluxe",
    "nombre": "Deluxe con jacuzzi",
+   "tab": "Deluxe",
    "motor": "Apartamento Deluxe con Jacuzzi",
    "foto": "deluxe-dosel",
    "fotoAlt": "Dormitorio del Apartamento Deluxe con cama con dosel de madera y la bañera de hidromasaje junto a la ventana",
@@ -65,6 +68,14 @@
   {"icono": "nofumar", "nombre": "Sin humo", "detalle": "Apartamentos para no fumadores"}
  ],
  "mascotas": "Deben comportarse bien y nunca quedarse solos en los apartamentos.",
+ "acogida": {
+  "titulo": "Destino pet friendly",
+  "texto": "Las mascotas son bienvenidas en los tres apartamentos, y quien viaja con un bebé tiene cunas disponibles.",
+  "items": [
+   {"icono": "huella", "nombre": "Mascotas bienvenidas", "detalle": "5 € por noche. Deben comportarse bien y nunca quedarse solas en el apartamento."},
+   {"icono": "cuna", "nombre": "Cunas disponibles", "detalle": "Para los más pequeños, en los tres apartamentos."}
+  ]
+ },
  "piscina": {
   "titulo": "La piscina climatizada",
   "texto": "Cubierta, en un pabellón de madera con grandes ventanales al prado. Tumbonas dentro y una terraza fuera.",
@@ -148,7 +159,7 @@
   "direccion": "Vivigo s/n, Oviñana",
   "localidad": "Cudillero (Asturias)",
   "cp": null,
-  "telefonos": [{"tel": "+34686498264", "texto": "686 498 264", "whatsapp": true}, {"tel": "+34626467401", "texto": "626 467 401", "whatsapp": false}],
+  "telefonos": [{"tel": "+34686498264", "texto": "686 498 264", "whatsapp": true}],
   "whatsapp": "https://wa.me/34686498264",
   "correo": "info@apartamentoslasriberas.com",
   "instagram": "https://www.instagram.com/apartamentoslasriberas/",

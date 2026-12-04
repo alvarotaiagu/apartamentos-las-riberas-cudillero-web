@@ -58,7 +58,7 @@ for (const f of htmls) {
   const ids = [...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const rep = ids.filter((x, i) => ids.indexOf(x) !== i);
   comprobar(rep.length === 0, `${f}: ningún id repetido`, [...new Set(rep)]);
-  comprobar(!/<!--parte:/.test(s) && !/<!-- sin partes\//.test(s) && !/\{\{[A-Z_]+\}\}/.test(s) && !/<!--(apartamentos|vistazo|comunes|piscina|estancias|alrededor|alrededor-txt|resenas|condiciones|llegar|faro-portada|precarga-portada|jsonld|simbolo:[a-z_-]+)-->/.test(s), `${f}: todas las partes y datos incluidos`);
+  comprobar(!/<!--parte:/.test(s) && !/<!-- sin partes\//.test(s) && !/\{\{[A-Z_]+\}\}/.test(s) && !/<!--(apartamentos|vistazo|comunes|piscina|estancias|alrededor|alrededor-txt|resenas|acogida|condiciones|llegar|faro-portada|precarga-portada|jsonld|simbolo:[a-z_-]+)-->/.test(s), `${f}: todas las partes y datos incluidos`);
   comprobar(!/[ÃÂ][\u0080-\u00BF]|\uFFFD/.test(s), `${f}: sin caracteres rotos`);
 }
 comprobar(['.nojekyll', '404.html', 'manifest.json', 'img/og.jpg', 'marca/favicon.svg', 'marca/favicon-32.png', 'marca/apple-touch-icon.png', 'marca/icono-512.png', 'marca/logo.svg', 'marca/logo-claro.svg', 'marca/palabra.svg', 'marca/simbolo.svg', 'marca/simbolo-claro.svg', 'marca/faro.svg', 'marca/faro-claro.svg', 'marca/marca.json'].every(existe), 'están .nojekyll, 404, manifest, og, favicons y el logo redibujado (logo, símbolo, palabra, faro)');
@@ -105,15 +105,15 @@ const lista = JSON.parse(leer('scripts/fotos-lista.json'));
   const texto = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   const alts = [...html.matchAll(/(?:alt|aria-label|title)="([^"]*)"/g)].map((m) => m[1]).join(' ');
   comprobar(!/[—–]/.test(texto + alts), 'ni una raya (— ni –) en el texto visible, los alt ni las etiquetas');
-  comprobar(/686 498 264/.test(texto) && /626 467 401/.test(texto) && /tel:\+34686498264/.test(html) && /wa\.me\/34686498264/.test(html) && /info@apartamentoslasriberas\.com/.test(texto) && /Vivigo s\/n, Oviñana/.test(texto), 'contacto: los dos teléfonos, WhatsApp, correo y dirección de DATOS');
+  comprobar(/686 498 264/.test(texto) && !/626 467 401/.test(texto) && /tel:\+34686498264/.test(html) && /wa\.me\/34686498264/.test(html) && /info@apartamentoslasriberas\.com/.test(texto) && /Vivigo s\/n, Oviñana/.test(texto), 'contacto: un solo teléfono (el 626 467 401 se quitó a petición de la dueña), WhatsApp, correo y dirección de DATOS');
   comprobar(!/\b33(156|846)\b/.test(texto), 'el código postal no se escribe (su web da dos: por confirmar)');
-  comprobar(!/eco ?friendly|pet friendly|mejor precio|villas|casino|apuesta|bet/i.test(texto + alts), 'nada que no esté en DATOS ni nada del spam de su WordPress (ni «eco friendly», ni «villas», ni casinos)');
+  comprobar(!/eco ?friendly|villas|casino|apuesta|bet/i.test(texto + alts), 'nada que no esté en DATOS ni nada del spam de su WordPress (ni «eco friendly», ni «villas», ni casinos; «pet friendly» sí: la dueña lo pide)');
   comprobar(/Desde las 15:30/.test(texto) && /Antes de las 11:00/.test(texto) && /Gratis hasta 7 días antes/.test(texto) && /30 %/.test(texto) && /tarjeta queda como garantía/.test(texto) && /5 € por noche/.test(texto), 'condiciones del motor: 15:30, 11:00, cancelación 7 días, 30 %, tarjeta de garantía, mascotas 5 €/noche');
   comprobar(/>4,9</.test(html) && /más de 250 reseñas/.test(texto) && !/\b269\b/.test(texto), 'reseñas: 4,9 en Google con «más de 250 reseñas» (leído de segunda mano: sin la cifra exacta)');
   comprobar(!/\b(1|una)( sola| única)? reseña\b/i.test(texto) && !/la (primera|segunda) reseña/i.test(texto) && !/clientes satisfechos|cientos de/i.test(texto), 'sin recuento de pocas reseñas ni prueba social inventada');
   comprobar(/Es su motor de reservas real\./.test(texto) && /reservas que hagas dentro son de verdad/.test(texto) && /Abrir el motor en otra pestaña/.test(texto), 'junto al motor, el aviso de que es REAL y «Abrir el motor en otra pestaña» (siempre visible)');
   comprobar(!/<iframe/.test(html) && !/redforts\.com[^"]*\?arrival/.test(html), 'el iframe del motor no está en el HTML (se crea al pedirlo)');
-  comprobar((html.match(/<article class="apto"/g) || []).length === 3 && /<dd class="cifra">4<\/dd>/.test(html) && /<dd class="cifra">6<\/dd>/.test(html) && /<dd class="cifra">2\+2<\/dd>/.test(html) && /Bañera de hidromasaje/.test(texto) && /sidra/.test(texto) && /bombones/.test(texto) && /Dos baños/.test(texto) && /Vistas al faro/.test(texto), 'los tres apartamentos con sus cifras (4, 6, 2+2) y lo propio de cada uno (faro, dos baños, hidromasaje con sidra y bombones)');
+  comprobar((html.match(/<article class="apto"/g) || []).length === 3 && /<dd class="cifra">4<\/dd>/.test(html) && /<dd class="cifra">6<\/dd>/.test(html) && /<dd class="cifra">2\+2<\/dd>/.test(html) && /Bañera de hidromasaje/.test(texto) && /sidra/.test(texto) && /bombones/.test(texto) && /Dos baños/.test(texto) && /Vistas al mar Cantábrico/.test(texto), 'los tres apartamentos con sus cifras (4, 6, 2+2) y lo propio de cada uno (faro, dos baños, hidromasaje con sidra y bombones)');
   comprobar((html.match(/data-reservar="(mirador|familiar|deluxe)"/g) || []).length === 3 && /Ver fechas de este/.test(texto), 'cada ficha lleva «Ver fechas de este» que lleva a Reservar');
   comprobar(!/<li>\s*•/.test(html) && (html.match(/<svg class="ico" aria-hidden="true"><use href="#i-/g) || []).length >= 25, 'fichas diseñadas: servicios con icono propio (sprite #i-…), sin viñetas de texto');
   const iconosUsados = new Set([...html.matchAll(/use href="#(i-[a-z-]+)"/g)].map((m) => m[1]));
@@ -168,7 +168,7 @@ comprobar(JSON.stringify(familias) === '["Parkinsans","Radio+Canada+Big","Incons
 {
   const otras = [];
   for (const d of fs.readdirSync(path.join(RAIZ, '..'))) {
-    if (!/-(web|bocetos|tienda)$/.test(d) || d === path.basename(RAIZ)) continue;
+    if (!/-(web|bocetos|tienda)$/.test(d) || d === path.basename(RAIZ) || d === path.basename(RAIZ).replace(/-web$/, '-bocetos')) continue;
     const dir = path.join(RAIZ, '..', d);
     let ficheros = [];
     try { ficheros = [...fs.readdirSync(dir).filter((f) => f.endsWith('.html')).map((f) => path.join(dir, f)), ...(fs.existsSync(path.join(dir, 'css')) ? fs.readdirSync(path.join(dir, 'css')).filter((f) => f.endsWith('.css')).map((f) => path.join(dir, 'css', f)) : [])]; } catch (e) {}
@@ -606,8 +606,8 @@ try {
   await page.goto(PAG);
   await page.locator('#lugar').scrollIntoViewIfNeeded();
   await page.waitForFunction(() => { const i = document.querySelector('[data-modulo="lugar"] img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 6000 }).catch(() => {});
-  const r = await page.evaluate(() => { const el = document.querySelector('[data-modulo="lugar"]'); const img = el.querySelector('img'); const r = img && img.getBoundingClientRect(); return { el: !!el, foto: !!img && img.complete && img.naturalWidth > 0 && r.width > 200, texto: /Cabo Vidio/.test(el.textContent), canvas: !!el.querySelector('canvas') }; });
-  comprobar(r.el && r.foto && r.texto && !r.canvas, 'el hueco #lugar [data-modulo="lugar"] existe y se ve el respaldo (Cabo Vidio y texto), sin canvas', r);
+  const r = await page.evaluate(() => { const el = document.querySelector('[data-modulo="lugar"]'); const img = el.querySelector('img'); const r = img && img.getBoundingClientRect(); return { el: !!el, foto: !!img && img.complete && img.naturalWidth > 0 && r.width > 200, texto: /Cabo Vidío/.test(el.textContent), canvas: !!el.querySelector('canvas') }; });
+  comprobar(r.el && r.foto && r.texto && !r.canvas, 'el hueco #lugar [data-modulo="lugar"] existe y se ve el respaldo (Cabo Vidío y texto), sin canvas', r);
   comprobar(page._errores.length === 0, 'sin js/lugar.js la página no falla', page._errores.slice(0, 3));
   await ctx.close();
   if (existe('js/lugar.js')) {

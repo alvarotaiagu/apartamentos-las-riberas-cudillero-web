@@ -2,7 +2,7 @@
    1. <!--parte:partes/archivo.html--> → el contenido de ese archivo (si falta, un comentario y la web sigue).
    2. Una sola fuente de datos, data/riberas.json (de ref/DATOS-LAS-RIBERAS.md):
         · <!--apartamentos--> el selector y las tres fichas; <!--vistazo--> la tabla de la sobria; <!--comunes--> lo de los tres;
-        · <!--piscina-->, <!--estancias-->, <!--resenas--> y <!--condiciones-->.
+        · <!--piscina-->, <!--estancias-->, <!--resenas-->, <!--acogida--> y <!--condiciones-->.
    3. <!--alrededor-->, <!--alrededor-txt-->, <!--llegar--> y {{VIDIO_RECTA}}: de ref/raw/rutas.json (OSRM). Sin el fichero,
       ninguna cifra.
    4. La marca (marca/marca.json y marca/simbolo.svg, de scripts/marca-logo.py): <!--faro-portada--> (el faro grande de la
@@ -80,7 +80,7 @@ function faroPortada() {
 
 /* ---------- apartamentos ---------- */
 function apartamentos() {
-  const sel = `    <div class="aptos__sel" role="tablist" aria-label="Tipos de apartamento">\n` + D.apartamentos.map((a, i) => `      <button type="button" role="tab" id="tab-${a.id}" aria-controls="apto-${a.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><span class="aptos__n cifra">${esc(a.cifras[0].v)}</span><span class="aptos__nom"><b>${esc(a.nombre)}</b><small>${esc(a.propio)}</small></span></button>`).join('\n') + '\n    </div>';
+  const sel = `    <div class="aptos__sel" role="tablist" aria-label="Tipos de apartamento">\n` + D.apartamentos.map((a, i) => `      <button type="button" role="tab" id="tab-${a.id}" aria-controls="apto-${a.id}" aria-selected="${i === 0}"${i ? ' tabindex="-1"' : ''}><span class="aptos__n">Apartamento</span><span class="aptos__nom"><b>${esc(a.tab || a.nombre)}</b><small>${esc(a.propio)}</small></span></button>`).join('\n') + '\n    </div>';
   const fichas = D.apartamentos.map((a) => `    <article class="apto" id="apto-${a.id}" role="tabpanel" aria-labelledby="t-apto-${a.id}" data-apto="${a.id}">
       <figure class="apto__f">
         <button type="button" class="foto-btn" data-visor="${a.foto}" data-lista="${a.fotos.join(',')}" aria-label="Ver las fotos del ${esc(a.motor)}"><img data-foto="${a.foto}" alt="${esc(a.fotoAlt)}" sizes="(max-width: 899px) min(92vw, 800px), min(50vw, 800px)"></button>
@@ -109,7 +109,7 @@ function vistazo() {
     ['Baños', '1 completo', '2, uno en suite', '1'],
     ['Sofá cama', 'Sí', 'Sí', 'Sí'],
     ['Lo propio', A[0].propio, A[1].propio, `${A[2].propio}; sidra y bombones de bienvenida`],
-    ['Vistas', 'Al faro de Cabo Vidio', 'Al mar y al faro', 'Al mar y al atardecer'],
+    ['Vistas', 'Al mar Cantábrico', 'Al mar y al faro', 'Al mar y al atardecer'],
     ['Mascotas', '5 € por noche', '5 € por noche', '5 € por noche'],
   ];
   return `    <div class="vistazo" id="vistazo">
@@ -182,6 +182,24 @@ ${fila.map((f) => `          <figure class="foto" style="--r:${razon(f.n).toFixe
   return `    <div class="estancias">\n${ind}\n      <div class="estancias__grupos">\n${grupos}\n      </div>\n    </div>`;
 }
 
+/* ---------- acogida: mascotas y cunas, a la vista (data/riberas.json → acogida) ---------- */
+function acogida() {
+  const A = D.acogida;
+  if (!A) return '';
+  return `<!-- ============ 7 bis. Acogida: «pet friendly» y cunas, que la dueña quiere a la vista (antes solo estaban en «En los tres») ============ -->
+<section id="acogida" class="sec acogida" aria-labelledby="t-acogida">
+  <div class="env acogida__in">
+    <header class="acogida__cab">
+      <h2 id="t-acogida" class="sec-tit" data-aparece>${esc(A.titulo)}</h2>
+      <p class="sec-txt">${esc(A.texto)}</p>
+    </header>
+    <ul class="acogida__lista">
+${A.items.map((r) => `      <li>${ico(r.icono)}<b>${esc(r.nombre)}</b><span>${esc(r.detalle)}</span></li>`).join('\n')}
+    </ul>
+  </div>
+</section>`;
+}
+
 /* ---------- reseñas y condiciones ---------- */
 function resenas() {
   const R = D.resenas;
@@ -212,7 +230,7 @@ const tiempo = (m) => (m >= 60 ? Math.floor(m / 60) + ' h ' + String(m % 60).pad
 const km = (v) => num(Math.round(v * 10) / 10) + ' km';
 const GRUPOS = [['costa', 'La costa'], ['pueblos', 'Los pueblos'], ['llegar', 'Para llegar']];
 function alrededorTxt() {
-  if (!R) return '      <p class="sec-txt">La costa de Cabo Vidio, Oviñana, Cudillero y Luarca.</p>';
+  if (!R) return '      <p class="sec-txt">La costa de Cabo Vidío, Oviñana, Cudillero y Luarca.</p>';
   const d = R.destinos;
   return `      <p class="sec-txt">El faro y Oviñana, andando. Cudillero queda a ${tiempo(d.cudillero.desde_casa.minutos)} en coche, Luarca a ${tiempo(d.luarca.desde_casa.minutos)} y el aeropuerto de Asturias a ${tiempo(d.ovd.desde_casa.minutos)}.</p>`;
 }
@@ -270,7 +288,7 @@ function jsonld() {
   const C = D.contacto;
   const o = {
     '@context': 'https://schema.org', '@type': 'LodgingBusiness', name: 'Apartamentos Las Riberas',
-    description: 'Apartamentos rurales con piscina climatizada junto al faro de Cabo Vidio.',
+    description: 'Apartamentos rurales con piscina climatizada junto a los acantilados de Cabo Vidío.',
     address: { '@type': 'PostalAddress', streetAddress: 'Vivigo s/n', addressLocality: 'Oviñana, Cudillero', addressRegion: 'Asturias', addressCountry: 'ES' },
     geo: { '@type': 'GeoCoordinates', latitude: C.lat, longitude: C.lon },
     telephone: C.telefonos.map((t) => t.tel), email: C.correo, image: 'img/og.jpg',
@@ -306,6 +324,7 @@ for (const src of fuentes) {
     .replace('<!--piscina-->', piscina)
     .replace('<!--estancias-->', estancias)
     .replace('<!--resenas-->', resenas)
+    .replace('<!--acogida-->', acogida)
     .replace('<!--condiciones-->', condiciones)
     .replace('<!--alrededor-txt-->', alrededorTxt)
     .replace('<!--alrededor-->', alrededor)

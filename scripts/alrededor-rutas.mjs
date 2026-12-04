@@ -17,7 +17,7 @@ async function aPie(a, b) {
 const RAIZ = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CASA = { lat: 43.5773554, lon: -6.2490802, fuente: 'Catastro, edificio E00306700QJ22G (el pin de su enlace de Google Maps, 43.577007, -6.2514292, cae en el bosque ~190 m al oeste); la casa no está en OSM' };
 const LUGARES = [
-  { id: 'vidio', nombre: 'Faro y acantilados de Cabo Vidio', grupo: 'costa', osm: 'node/100170985 (Faro de Vidio, man_made=lighthouse)', lat: 43.593259, lon: -6.242996, pie: true },
+  { id: 'vidio', nombre: 'Faro y acantilados de Cabo Vidío', grupo: 'costa', osm: 'node/100170985 (Faro de Vidio, man_made=lighthouse)', lat: 43.593259, lon: -6.242996, pie: true },
   { id: 'vallina', nombre: 'Playa de La Vallina', grupo: 'costa', osm: 'way/554747277 (Playa de Vallina o del Gallo)', lat: 43.5775777, lon: -6.2598269, pie: true },
   { id: 'silencio', nombre: 'Playa del Silencio', grupo: 'costa', osm: 'way/229915252 (Playa Gavieiro, la del Silencio)', lat: 43.5666791, lon: -6.2961357 },
   { id: 'ovinana', nombre: 'Oviñana', grupo: 'pueblos', osm: 'node/100170735 (place=hamlet)', lat: 43.576717, lon: -6.23608, pie: true },
