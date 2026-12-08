@@ -115,7 +115,7 @@
   background: var(--l-texto); color: var(--l-fondo); padding: .7em 1.2em; min-height: 44px; border-radius: 999px;
 }
 .lugar[data-modulo] .lugar__btn::before { content: ""; display: inline-block; width: .5em; height: .5em; margin-right: .6em; border-radius: 50%; background: var(--l-luz); transform: translateY(-.04em); }
-.lugar[data-modulo] .lugar__btn--suave { background: var(--l-chip); color: var(--l-texto); border-color: var(--l-linea); font-size: .8rem; padding: .5em .9em; min-height: 36px; }
+.lugar[data-modulo] .lugar__btn--suave { background: var(--l-chip); color: var(--l-texto); border-color: var(--l-linea); font-size: .8rem; padding: .5em .9em; min-height: 36px; flex: none; white-space: nowrap; }
 .lugar[data-modulo] .lugar__btn:focus-visible { outline: 2px solid var(--l-luz); outline-offset: 3px; }
 .lugar[data-modulo] .lugar__btn[hidden] { display: none; }
 
@@ -192,11 +192,11 @@
 }
 @media (max-width: 820px) {
   .lugar[data-modulo][data-modo="3d"] .lugar__pista { height: 440vh; height: 440svh; }
-  .lugar[data-modulo] .lugar__paradas { grid-template-columns: 1fr; padding-bottom: 64px; }
+  .lugar[data-modulo] .lugar__paradas { grid-template-columns: 1fr; padding-bottom: 88px; }
   .lugar[data-modulo] .lugar__paradas li:not(.es-actual) { display: none; }
   .lugar[data-modulo] .lugar__paradas span { max-width: none; }
   .lugar[data-modulo] .lugar__pie3d { flex-direction: row-reverse; align-items: flex-end; }
-  .lugar[data-modulo] .lugar__pie3d .lugar__ahora { font-size: .7rem; text-align: right; }
+  .lugar[data-modulo] .lugar__pie3d .lugar__ahora { font-size: .7rem; text-align: right; flex: 1 1 auto; min-width: 0; }
   .lugar[data-modulo] .lugar__rotulo > span { font-size: .7rem; }
   .lugar[data-modulo] .lugar__planob { grid-template-areas: "vista vista" "faro finca" "pasos pasos" "ahora ahora" "acciones acciones"; }
   .lugar[data-modulo] .lugar__marco { aspect-ratio: 4 / 3; }
