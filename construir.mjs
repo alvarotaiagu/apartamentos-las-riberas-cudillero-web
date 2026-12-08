@@ -5,8 +5,7 @@
         · <!--piscina-->, <!--estancias-->, <!--resenas-->, <!--acogida--> y <!--condiciones-->.
    3. <!--alrededor-->, <!--alrededor-txt-->, <!--llegar--> y {{VIDIO_RECTA}}: de ref/raw/rutas.json (OSRM). Sin el fichero,
       ninguna cifra.
-   4. La marca (marca/marca.json y marca/simbolo.svg, de scripts/marca-logo.py): <!--faro-portada--> (el faro grande de la
-      portada) y <!--simbolo:clase--> (el símbolo en línea, con la linterna aparte para encenderla).
+   4. La marca (marca/marca.json y marca/simbolo.svg, de scripts/marca-logo.py): <!--simbolo:clase--> (el símbolo en línea, con la linterna aparte para encenderla).
    5. <img data-foto="nombre" ...> → <picture> con AVIF, WebP y JPG (sin JPG si la foto lleva transparencia).
       <!--precarga-portada--> → <link rel="preload"> de la fachada recortada (el LCP).
    6. Los <link>/<script> propios que no existen se quitan con un aviso, SALVO los del 3D (css/lugar.css y js/lugar.js).
@@ -69,13 +68,6 @@ function simbolo(clase) {
   const [olas, cuerpo, loma, luz] = ds;
   return `      <svg class="simbolo ${clase}" viewBox="${vb}" aria-hidden="true" focusable="false">`
     + `<path class="s-ola" fill-rule="evenodd" d="${olas}"/><path class="s-mar" d="${cuerpo}"/><path class="s-mar" fill-rule="evenodd" d="${loma}"/><path class="s-luz" d="${luz}"/></svg>`;
-}
-function faroPortada() {
-  const F = M.faro_svg;
-  const [x, y, w, h] = F.viewBox;
-  return `    <svg class="portada__faro" viewBox="${x} ${y} ${+w.toFixed(2)} ${+h.toFixed(2)}" data-lx="${(F.linterna[0] / w).toFixed(4)}" data-ly="${(F.linterna[1] / h).toFixed(4)}" aria-hidden="true" focusable="false">`
-    + `<defs><linearGradient id="faro-sombra" x1="0" y1="0" x2="1" y2="0"><stop class="faro__s1" offset="0"/><stop class="faro__s1" offset=".46"/><stop class="faro__s2" offset="1"/></linearGradient></defs>`
-    + `<path class="faro__cuerpo" fill="url(#faro-sombra)" d="${F.cuerpo}"/><path class="faro__luz" d="${F.luz}"/></svg>`;
 }
 
 /* ---------- apartamentos ---------- */
@@ -317,7 +309,6 @@ for (const src of fuentes) {
   let html = quitarAusentes(partes(fs.readFileSync(path.join(RAIZ, src), 'utf8')));
   html = html
     .replace(/<!--simbolo:([a-z_-]+)-->/g, (m, c) => simbolo(c))
-    .replace('<!--faro-portada-->', faroPortada)
     .replace('<!--apartamentos-->', apartamentos)
     .replace('<!--vistazo-->', vistazo)
     .replace('<!--comunes-->', comunes)

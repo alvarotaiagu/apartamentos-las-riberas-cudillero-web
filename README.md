@@ -8,20 +8,15 @@ commits.** `noindex, nofollow` en todas las páginas. Solo castellano.
 Datos: `ref/DATOS-LAS-RIBERAS.md` (lo que no está ahí va a `PENDIENTES.md` o se marca «por confirmar»). Encargo:
 `ENCARGO.md`. El 3D («Del faro a la casa») es del agente Lugar 3D: sus notas, en [`LUGAR.md`](LUGAR.md).
 
-## El concepto: «La luz de Vidio»
+## El concepto: «La luz de Vidio» (la portada ya no lleva el faro)
 
-El faro de su logo es el de Cabo Vidio, a 1,8 km en línea recta de la casa. La portada es ese faro, redibujado en
-grande, plantado detrás del tejado de la casa; su luz gira y **el haz barre la fachada y enciende el titular a su
-paso**: dos copias de la escena (el titular y la fachada, más claras y cálidas) recortadas por la cuña del haz. La cuña
-gira con el haz y la copia gira al revés, así que queda quieta en su sitio: lo que se ve es una máscara que pasa, no un
-foco pegado encima. La escena tiene **la hora real de Cudillero** (el sol, con las fórmulas de SunCalc): de día el
-cielo es azul, la fachada luce y el haz es tenue; con el crepúsculo todo baja a azul de noche, la fachada se apaga y el
-haz manda. Profundidad, no tarjeta sobre foto: la fachada es la foto **sin su cielo** (recortada por
-`scripts/portada-recorte.py`), el titular va detrás del faro y, al bajar, las capas se separan (el titular sube más
-deprisa que la página, la fachada se queda atrás).
-
-El ritmo del haz es el de `data/faro.json`: **un destello cada 5 s** (OpenStreetMap, referencia D 1641 del Libro de
-Faros; falta la fuente oficial, ver `PENDIENTES.md`). Una vuelta del haz = un destello.
+**La portada (2026-12-08) es la «A» de los tres bocetos de portada, que eligió la dueña, SIN el cambio de luz.** Ella
+pidió que no se ponga nada de lo del cambio de luz y que se dé importancia a que es una estancia para disfrutar de la
+tranquilidad de los paseos junto al mar. Así que la portada es la casa, la fachada recortada (`scripts/portada-recorte.py`,
+sin su cielo) sobre un **cielo de día FIJO**, a cualquier hora: ni reloj, ni arrastrar para cambiar la hora, ni
+estrellas, ni ventanas encendidas, ni sol rasante, ni faro, ni haz. Titular «Junto a los acantilados de Cabo Vidío»,
+botón «Reserva con nosotros». Al bajar, las capas se separan (el titular sube más deprisa que la página, la fachada se
+queda atrás). El faro sigue en el resto de la web (logo, pie, «Del faro a la casa», Alrededor).
 
 El resto de la web hereda el haz **con mesura**: un **haz corto** (una cuña de luz que se abre hacia la palabra) marca
 lo activo (el enlace de la cabecera, el apartamento elegido, la estancia que se ve, el sitio elegido en «Alrededor»), el
@@ -60,11 +55,9 @@ Contrato con Lugar 3D: `--fondo`, `--superficie`, `--texto`, `--texto-suave`, `-
 
 ## Las secciones
 
-1. **Portada «La luz de Vidio»** (`js/portada.js`, `LasRiberas.portada`). Respaldo (sin JS, movimiento reducido y
-   versión sobria): la misma escena con el haz quieto. La noche se calcula también con movimiento reducido (es
-   contenido). Gesto (§5 bis): **arrastrar en horizontal gira el faro a mano**; al soltar sigue con inercia y vuelve a
-   su ritmo (`touch-action: pan-y`). `?hora=noche`, `?hora=dia` o `?hora=AAAA-MM-DDTHH:MM` para mirarla a otra hora
-   (el 3D acepta el mismo parámetro).
+1. **Portada «La casa junto al mar»** (`js/portada.js`, `LasRiberas.portada`). Cielo de día fijo: sin hora, sin gesto de
+   arrastrar, sin faro. El HTML es el respaldo (sin JS y con movimiento reducido es la misma escena); el JS solo coloca la
+   fachada por debajo del texto y separa las capas al bajar. `?hora=` ya no cambia la portada (el 3D sí lo acepta).
 2. **Tres tipos de apartamento**: un selector a la izquierda (cifra grande de personas; el elegido, con el haz corto) y
    la ficha: foto (como mucho 800 px), cifras grandes (personas, dormitorios, baños), lo propio de cada uno con icono
    propio (vistas al faro; dos baños; hidromasaje con sidra y bombones), «Ver fechas de este» (baja a Reservar y dice
@@ -159,7 +152,7 @@ distancias, solo de `ref/raw/rutas.json`. El ritmo del faro, de `data/faro.json`
 
 | Módulo | Agente | Hueco | Ficheros |
 |---|---|---|---|
-| `portada` | Web | `#portada [data-modulo="portada"]` (respaldo: la escena con el haz quieto; la fachada es el LCP) | `js/portada.js` (CSS en `css/estilos.css`) |
+| `portada` | Web | `#portada [data-modulo="portada"]` (respaldo: la misma escena; la fachada es el LCP) | `js/portada.js` (CSS en `css/estilos.css`) |
 | `lugar` | Lugar 3D | `#lugar [data-modulo="lugar"]` (respaldo: Cabo Vidio y un texto) | `js/lugar.js`, `css/lugar.css`, `img/lugar/`, `vendor/`, `scripts/lugar-*` → [`LUGAR.md`](LUGAR.md) |
 
 Contrato: `LasRiberas.<mod>.montar(el, { movimiento, densidad, webgl })` → `{ destruir() }`. `main.js` monta la
@@ -214,9 +207,9 @@ o la noche de la portada; si algo falla, de día).
 `load`, una tarea larga de 53–64 ms, **INP aproximado 64–104 ms** (un toque en la portada y otro en el selector).
 Presupuesto: LCP ≤ 2,5 s, INP ≤ 200 ms.
 
-La portada no usa canvas: el haz y las copias encendidas se mueven solo con `transform` (rotaciones), el bucle corre
-solo con la portada en pantalla y la pestaña visible (IntersectionObserver + `visibilitychange`), y la noche se
-recalcula una vez por minuto. Sin librerías (ni GSAP ni Lenis).
+La portada no usa canvas: solo separa las capas al bajar con `transform`, y el bucle corre solo con la portada en
+pantalla y la pestaña visible (IntersectionObserver + `visibilitychange`). Sin librerías (ni GSAP ni Lenis). (Las
+mediciones de LCP e INP de arriba son de la portada anterior, con el faro: repetirlas.)
 
 ## Verificación y «no repetir»
 

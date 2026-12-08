@@ -18,23 +18,21 @@
 
 <main id="principal">
 
-<!-- ============ 1. PORTADA «La luz de Vidio» (js/portada.js, LasRiberas.portada). Capas, de atrás adelante: el cielo
-     (de día o de noche con la hora real de Cudillero), el titular, el faro del logo redibujado, la fachada SIN su cielo
-     y el haz. Al girar, el haz enciende el titular y la fachada por donde pasa (dos copias recortadas por la cuña del
-     haz: máscara, no un foco encima). El HTML de [data-modulo="portada"] es el respaldo (sin JS, con movimiento
-     reducido y en la versión sobria): la misma escena con el haz quieto. La fachada es el LCP (se precarga). ============ -->
+<!-- ============ 1. PORTADA «La casa junto al mar» (js/portada.js, LasRiberas.portada). La portada A que eligió la dueña, SIN el
+     cambio de luz: un cielo de día, fijo, a cualquier hora (nada de reloj, estrellas, ventanas encendidas ni gesto de
+     arrastrar). Capas, de atrás adelante: cielo (0), velo (2), titular (4) y la fachada SIN su cielo (3). El HTML es el
+     respaldo (sin JS y con movimiento reducido es la misma escena quieta); el JS solo coloca la fachada por debajo del
+     texto y separa las capas al bajar. La fachada es el LCP (se precarga). ============ -->
 <section id="portada" class="portada" aria-labelledby="t-portada">
   <div class="portada__escena" data-modulo="portada">
     <div class="portada__cielo" aria-hidden="true"></div>
+    <div class="portada__velo" aria-hidden="true"></div>
     <div class="portada__texto">
-      <h1 id="t-portada" class="portada__tit"><span class="portada__pre">Apartamentos rurales</span> <span class="portada__l">Junto al faro</span> <span class="portada__l">de Cabo Vidio</span></h1>
-      <p class="portada__sub">Apartamentos para dos, cuatro o seis y una piscina climatizada en Oviñana (Cudillero), a pocos pasos de los acantilados.</p>
-      <p class="portada__acc"><a class="btn btn--luz" href="#reservar">Ver fechas</a><a class="btn btn--linea-clara" href="#apartamentos">Los apartamentos</a></p>
+      <h1 id="t-portada" class="portada__tit"><span class="portada__pre">Apartamentos rurales</span> <span class="portada__l">Junto a los acantilados</span> <span class="portada__l">de Cabo Vidío</span></h1>
+      <p class="portada__sub">Una estancia para disfrutar de la tranquilidad y de los paseos junto al mar, en Novellana (Cudillero). Apartamentos para dos, cuatro o seis personas, con piscina climatizada.</p>
+      <p class="portada__acc"><a class="btn btn--luz" href="#reservar">Reserva con nosotros</a><a class="btn btn--linea-clara" href="#apartamentos">Los apartamentos</a></p>
     </div>
-<!--faro-portada-->
-    <div class="portada__haz" aria-hidden="true"><span class="portada__cono"></span></div>
-    <div class="portada__foto"><img data-foto="fachada-recorte" alt="La casa de Las Riberas: una planta con porche de madera y tejado de teja, y el pabellón de cristal de la piscina, con el prado delante" sizes="(max-width: 699px) 260vw, (max-width: 1179px) 1180px, 100vw" fetchpriority="high" loading="eager"></div>
-    <span class="portada__destello" aria-hidden="true"></span>
+    <div class="portada__foto"><img data-foto="fachada-recorte" alt="La casa de Las Riberas: una planta con porche de madera y tejado de teja, y el pabellón de cristal de la piscina, con el prado delante" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)" fetchpriority="high" loading="eager"></div>
   </div>
 </section>
 

@@ -58,7 +58,7 @@ for (const f of htmls) {
   const ids = [...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const rep = ids.filter((x, i) => ids.indexOf(x) !== i);
   comprobar(rep.length === 0, `${f}: ningún id repetido`, [...new Set(rep)]);
-  comprobar(!/<!--parte:/.test(s) && !/<!-- sin partes\//.test(s) && !/\{\{[A-Z_]+\}\}/.test(s) && !/<!--(apartamentos|vistazo|comunes|piscina|estancias|alrededor|alrededor-txt|resenas|acogida|condiciones|llegar|faro-portada|precarga-portada|jsonld|simbolo:[a-z_-]+)-->/.test(s), `${f}: todas las partes y datos incluidos`);
+  comprobar(!/<!--parte:/.test(s) && !/<!-- sin partes\//.test(s) && !/\{\{[A-Z_]+\}\}/.test(s) && !/<!--(apartamentos|vistazo|comunes|piscina|estancias|alrededor|alrededor-txt|resenas|acogida|condiciones|llegar|precarga-portada|jsonld|simbolo:[a-z_-]+)-->/.test(s), `${f}: todas las partes y datos incluidos`);
   comprobar(!/[ÃÂ][\u0080-\u00BF]|\uFFFD/.test(s), `${f}: sin caracteres rotos`);
 }
 comprobar(['.nojekyll', '404.html', 'manifest.json', 'img/og.jpg', 'marca/favicon.svg', 'marca/favicon-32.png', 'marca/apple-touch-icon.png', 'marca/icono-512.png', 'marca/logo.svg', 'marca/logo-claro.svg', 'marca/palabra.svg', 'marca/simbolo.svg', 'marca/simbolo-claro.svg', 'marca/faro.svg', 'marca/faro-claro.svg', 'marca/marca.json'].every(existe), 'están .nojekyll, 404, manifest, og, favicons y el logo redibujado (logo, símbolo, palabra, faro)');
@@ -104,6 +104,10 @@ const lista = JSON.parse(leer('scripts/fotos-lista.json'));
   /* textos: nada inventado, solo castellano, sin rayas */
   const texto = html.replace(/<script[\s\S]*?<\/script>/g, '').replace(/<style[\s\S]*?<\/style>/g, '').replace(/<!--[\s\S]*?-->/g, '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   const alts = [...html.matchAll(/(?:alt|aria-label|title)="([^"]*)"/g)].map((m) => m[1]).join(' ');
+  const portadaHtml = html.match(/<section id="portada"[\s\S]*?<\/section>/)[0];
+  const portadaTxt = portadaHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
+  comprobar(/Junto a los acantilados de Cabo Vidío/.test(portadaTxt) && /Reserva con nosotros/.test(portadaTxt) && /tranquilidad y de los paseos junto al mar, en Novellana/.test(portadaTxt) && !/faro|Oviñana|Ver fechas/i.test(portadaTxt), 'portada A de la dueña: «Junto a los acantilados de Cabo Vidío», «Reserva con nosotros» y la tranquilidad y los paseos junto al mar en Novellana; sin faro en el texto de la portada');
+  comprobar(!/ha-reloj|ha-estrellas|ha-ventanas|portada__faro|portada__haz|role="slider"/.test(portadaHtml) && !/altSol|nocheDe|SunCalc/.test(leer('js/portada.js')), 'portada sin nada del cambio de luz (ni reloj, ni estrellas, ni ventanas encendidas, ni cálculo del sol)');
   comprobar(!/[—–]/.test(texto + alts), 'ni una raya (— ni –) en el texto visible, los alt ni las etiquetas');
   comprobar(/686 498 264/.test(texto) && !/626 467 401/.test(texto) && /tel:\+34686498264/.test(html) && /wa\.me\/34686498264/.test(html) && /info@apartamentoslasriberas\.com/.test(texto) && /Vivigo s\/n, Oviñana/.test(texto), 'contacto: un solo teléfono (el 626 467 401 se quitó a petición de la dueña), WhatsApp, correo y dirección de DATOS');
   comprobar(!/\b33(156|846)\b/.test(texto), 'el código postal no se escribe (su web da dos: por confirmar)');
@@ -227,7 +231,7 @@ try {
 
   /* ---------- 2. portada (respaldo) a cinco tamaños ---------- */
   if (toca(2)) {
-  console.log('\n2. Portada (respaldo, movimiento reducido) a 360×640, 375×667, 390×844, 768×1024, 1280×800 y 1440×900');
+  console.log('\n2. Portada (cielo fijo, movimiento reducido) a 360×640, 375×667, 390×844, 768×1024, 1280×800 y 1440×900');
   for (const [w, h] of [[360, 640], [375, 667], [390, 844], [768, 1024], [1280, 800], [1440, 900]]) {
     const movil = w < 1000;
     const { ctx, page } = await nueva({ viewport: { width: w, height: h }, isMobile: movil, hasTouch: movil }, { script: sinCookies });
@@ -235,7 +239,7 @@ try {
     await page.waitForFunction(() => { const i = document.querySelector('#portada .portada__foto img'); return i && i.complete && i.naturalWidth > 0; }, null, { timeout: 8000 }).catch(() => {});
     const r = await page.evaluate(() => {
       const q = (s) => document.querySelector(s).getBoundingClientRect();
-      const cab = q('#cab'), h1 = q('#portada h1'), sub = q('.portada__sub'), faro = q('.portada__faro'), foto = q('.portada__foto'), esc = q('.portada__escena');
+      const cab = q('#cab'), h1 = q('#portada h1'), sub = q('.portada__sub'), foto = q('.portada__foto'), esc = q('.portada__escena');
       const img = document.querySelector('#portada .portada__foto img');
       const b = [...document.querySelectorAll('#portada .portada__acc .btn')].filter((x) => x.offsetParent).map((x) => x.getBoundingClientRect());
       const pisa = (a, c) => a.left < c.right - 1 && a.right > c.left + 1 && a.top < c.bottom - 1 && a.bottom > c.top + 1;
@@ -244,17 +248,16 @@ try {
         foto: img.complete && img.naturalWidth > 0,
         amplia: +(img.getBoundingClientRect().width / +img.getAttribute('width')).toFixed(3),   // frente al ORIGINAL (1920), no al candidato del srcset
         h1BajoCab: h1.top >= cab.bottom - 1,
-        subYbotonesLibres: [sub, ...b].every((x) => !pisa(x, faro)) && [sub, ...b].every((x) => x.bottom <= tejado + 2),
-        faroTrasTejado: faro.bottom > foto.top + foto.height * 0.42,
-        faroDentro: faro.top >= esc.top - 2,
+        subYbotonesLibres: [h1, sub, ...b].every((x) => x.bottom <= tejado + 2),
+        fotoAbajo: foto.top < esc.bottom - 40 && foto.bottom >= esc.bottom - 2,
+        sinLuz: !document.querySelector('.portada__faro, .portada__haz, .portada__luz, .portada__destello, .ha-reloj, .ha-estrellas'),
         botones: b.length >= 1 && b.every((x) => x.right <= innerWidth + 1 && x.height >= 44),
         sinScroll: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
         ctaVisible: b.every((x) => x.bottom <= innerHeight),
-        respaldo: !document.querySelector('.portada__luz'),
       };
     });
     const { amplia, ...resto } = r;
-    comprobar(Object.values(resto).every(Boolean) && amplia <= 1.001, `${w}×${h}: fachada cargada y sin ampliar (×${String(amplia).replace('.', ',')} en px CSS), titular bajo la cabecera, texto y botones libres del faro y sobre el tejado, faro plantado detrás del tejado, sin scroll lateral`, r);
+    comprobar(Object.values(resto).every(Boolean) && amplia <= 1.001, `${w}×${h}: fachada cargada y sin ampliar (×${String(amplia).replace('.', ',')} en px CSS), titular bajo la cabecera, texto y botones por encima del tejado, la fachada anclada abajo, sin faro, haz, reloj ni estrellas, sin scroll lateral`, r);
     comprobar(page._errores.length === 0, `${w}×${h}: sin errores`, page._errores.slice(0, 3));
     await ctx.close();
   }
@@ -273,16 +276,16 @@ try {
     '.condiciones__tit', '.condiciones__lista dt', '.condiciones__lista dd', '.condiciones__lineas a',
     '.contacto__dir', '.contacto__lineas a', '.contacto__ruta', '.map-consent b', '.map-consent span:last-child', '.pie__h', '.pie__cols p', '.pie__cols a', '.pie__legal p', '.pie__legal a', '.pie__sub'];
   const grandes = new Set(['#portada h1', '#t-apartamentos', '#apto-mirador .apto__tit', '#apto-mirador .apto__cifras dd', '#t-piscina', '.estancia__tit', '#t-lugar', '.al-grupo__tit', '#t-resenas', '.condiciones__tit', '.cal__tit']);
-  for (const hora of ['dia', 'noche']) {
+  for (const hora of ['dia']) {
     const { ctx, page } = await nueva({}, { script: sinCookies });
-    await page.goto(PAG + '&hora=' + hora);
+    await page.goto(PAG + '&hora=noche');   // el cielo es fijo: pedir la noche no cambia nada
     await page.waitForTimeout(300);
-    const n = await page.evaluate(() => getComputedStyle(document.getElementById('portada')).getPropertyValue('--n').trim());
-    const cs = await contrastes(page, hora === 'dia' ? sel : sel.slice(0, 5));
+    const luz = await page.evaluate(() => ({ n: getComputedStyle(document.getElementById('portada')).getPropertyValue('--n').trim(), noche: document.getElementById('portada').dataset.noche || '', c0: getComputedStyle(document.querySelector('.portada__escena')).getPropertyValue('--c0').trim() }));
+    const n = luz.n || 'sin --n';
+    const cs = await contrastes(page, sel);
     const malos = cs.filter(([s, c]) => c === 'falta' || c < (grandes.has(s) ? 3 : 4.5));
-    comprobar((hora === 'dia' ? n === '0' : n === '1') && malos.length === 0, `${hora === 'dia' ? 'de día' : 'de noche (portada)'} (--n = ${n}): contraste WCAG ≥ 4,5:1 (3:1 en rótulos grandes) en ${cs.length} parejas de texto`, malos);
+    comprobar(luz.n === '' && luz.noche === '' && luz.c0 === '#23425C' && malos.length === 0, `cielo fijo de día aunque se pida ?hora=noche (${n}): contraste WCAG ≥ 4,5:1 (3:1 en rótulos grandes) en ${cs.length} parejas de texto`, malos);
     nota('peores: ' + cs.filter(([, c]) => c !== 'falta').sort((a, b) => a[1] - b[1]).slice(0, 4).map(([s, c]) => `${s} ${c}`).join(' · '));
-    if (hora === 'noche') { await ctx.close(); continue; }
     // cabecera: clara sobre la portada; al bajar, fondo bruma
     const c0 = await page.evaluate(() => getComputedStyle(document.querySelector('.cab__tel')).color);
     await page.evaluate(() => scrollTo(0, 1400));
@@ -627,25 +630,15 @@ try {
 
   /* ---------- 13. con movimiento, una vez y al final ---------- */
   if (toca(13)) {
-  console.log('\n13. Con movimiento (una vez): el haz que gira y enciende, el gesto, la recarga a media página, titulares y el pie');
+  console.log('\n13. Con movimiento (una vez): la portada sin gesto ni luz que cambie, las capas que se separan, la recarga a media página, titulares y el pie');
   {
     const { ctx, page } = await nueva({ reducedMotion: 'no-preference' }, { script: sinCookies });
     await page.goto(PAG + '&hora=noche');
-    await page.waitForFunction(() => document.getElementById('portada').classList.contains('es-luz'), null, { timeout: 5000 }).catch(() => {});
-    const est = () => page.evaluate(() => { const e = window.LasRiberas.web.montados.get(document.querySelector('[data-modulo="portada"]')); return e && e.inst && JSON.parse(JSON.stringify(e.inst.estado)); });
-    const e0 = await est();
+    await page.waitForFunction(() => document.querySelector('[data-modulo="portada"]').dataset.montado === '1', null, { timeout: 5000 }).catch(() => {});
+    const luz0 = await page.evaluate(() => ({ montado: document.querySelector('[data-modulo="portada"]').dataset.montado, fondo: getComputedStyle(document.querySelector('.portada__cielo')).backgroundImage, ventanas: document.querySelectorAll('.ha-ventanas, .ha-reloj, .portada__faro').length }));
     await page.waitForTimeout(700);
-    const e1 = await est();
-    const giro = (a, b) => ((a - b + 540) % 360) - 180;
-    comprobar(e0 && e0.encendidas && e0.activo && e0.n === 1 && e0.periodo === 5 && Math.abs(giro(e1.giro, e0.giro)) > 20, `portada con movimiento y de noche: el haz gira (${Math.abs(giro(e1.giro, e0.giro)).toFixed(0)}° en 0,7 s, una vuelta cada ${e0 && e0.periodo} s de data/faro.json) y hay copias encendidas`, { e0, e1 });
-    const al = await page.evaluate(() => {
-      const r = (el) => { const b = el.getBoundingClientRect(); return [b.left, b.top, b.width, b.height].map((v) => Math.round(v)); };
-      const h = document.querySelector('.portada__texto:not([aria-hidden]) .portada__tit'), hc = document.querySelector('.portada__luz--tit .portada__tit');
-      const f = document.querySelector('.portada__foto:not([aria-hidden]) img'), fc = document.querySelector('.portada__luz--foto img');
-      return { h: r(h), hc: r(hc), f: r(f), fc: r(fc), copiaId: !!document.querySelector('.portada__luz [id]'), copiaOculta: document.querySelector('.portada__luz--tit .portada__texto').getAttribute('aria-hidden') };
-    });
-    const igual = (a, b) => a.every((v, i) => Math.abs(v - b[i]) <= 1);
-    comprobar(igual(al.h, al.hc) && igual(al.f, al.fc) && !al.copiaId && al.copiaOculta === 'true', 'el titular y la fachada encendidos caen EXACTAMENTE sobre los de verdad (±1 px) aunque giren con el haz; las copias, sin ids y ocultas al lector', al);
+    const luz1 = await page.evaluate(() => getComputedStyle(document.querySelector('.portada__cielo')).backgroundImage);
+    comprobar(luz0.montado === '1' && luz0.ventanas === 0 && luz0.fondo === luz1 && !/rgb\((8|11|12), /.test(luz1), 'portada con movimiento (y pidiendo la noche): montada, el cielo no cambia, sin reloj, ventanas encendidas ni faro', { luz0, luz1 });
     // recarga a media página → arriba
     await page.mouse.move(640, 400);
     for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, 300); await page.waitForTimeout(40); }
@@ -659,21 +652,17 @@ try {
   }
   {
     const { ctx, page } = await nueva({ reducedMotion: 'no-preference', viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, { script: sinCookies });
-    await page.goto(PAG + '&hora=dia');
-    await page.waitForFunction(() => document.getElementById('portada').classList.contains('es-luz'), null, { timeout: 5000 }).catch(() => {});
+    await page.goto(PAG);
+    await page.waitForFunction(() => document.querySelector('[data-modulo="portada"]').dataset.montado === '1', null, { timeout: 5000 }).catch(() => {});
     const cdp = await ctx.newCDPSession(page);
-    const est = () => page.evaluate(() => { const e = window.LasRiberas.web.montados.get(document.querySelector('[data-modulo="portada"]')); return e && e.inst ? { giro: e.inst.estado.giro, vel: e.inst.estado.vel, n: e.inst.estado.n } : null; });
     const t = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-    const a0 = await est();
+    const css0 = await page.evaluate(() => getComputedStyle(document.querySelector('.portada__cielo')).backgroundImage);
     await t('touchStart', 80, 600);
     for (let i = 1; i <= 8; i++) { await t('touchMove', 80 + i * 25, 602); await page.waitForTimeout(25); }
-    const durante = await est();
     await t('touchEnd');
-    await page.waitForTimeout(1500);
-    const despues = await est();
-    // de día y sin gesto gira hacia la izquierda (giro baja); arrastrar a la derecha lo empuja al otro lado (sube)
-    const d = ((durante.giro - a0.giro + 540) % 360) - 180;
-    comprobar(a0.n === 0 && d > 30 && Math.abs(despues.vel) < 40, `gesto táctil del hero: arrastrar con el dedo gira el faro a mano (${d.toFixed(0)}°), y al soltar la inercia se apaga y vuelve a su ritmo`, { a0, durante, despues });
+    await page.waitForTimeout(300);
+    const css1 = await page.evaluate(() => getComputedStyle(document.querySelector('.portada__cielo')).backgroundImage);
+    comprobar(css0 === css1 && !(await page.evaluate(() => document.querySelector('.es-arrastre, .es-girando'))), 'arrastrar en horizontal sobre la portada no cambia nada (no hay gesto de luz ni de faro)', { css0, css1 });
     const y0 = await page.evaluate(() => scrollY);
     await t('touchStart', 200, 700);
     for (let i = 1; i <= 10; i++) { await t('touchMove', 200, 700 - i * 40); await page.waitForTimeout(16); }
@@ -701,8 +690,8 @@ try {
     await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.fulfill({ status: 200, contentType: 'text/css', body: '' }));
     const page = await ctx.newPage();
     await page.goto(PAG);
-    const r = await page.evaluate(() => ({ h1: !!document.querySelector('#portada h1').offsetParent, faro: !!document.querySelector('.portada__faro'), haz: getComputedStyle(document.querySelector('.portada__haz')).transform !== 'none', tit: getComputedStyle(document.querySelector('#t-apartamentos')).opacity, fichas: [...document.querySelectorAll('.apto')].filter((f) => getComputedStyle(f).display !== 'none').length, motor: !!document.querySelector('#cal noscript'), lugar: !!document.querySelector('[data-modulo="lugar"] img') }));
-    comprobar(r.h1 && r.faro && r.haz && r.tit === '1' && r.fichas === 3 && r.motor && r.lugar, 'sin JavaScript: la portada en su respaldo (con el haz quieto), las tres fichas, el respaldo del 3D y el motor remite a su enlace y al teléfono', r);
+    const r = await page.evaluate(() => ({ h1: !!document.querySelector('#portada h1').offsetParent, sub: /tranquilidad/.test(document.querySelector('.portada__sub').textContent), tit: getComputedStyle(document.querySelector('#t-apartamentos')).opacity, fichas: [...document.querySelectorAll('.apto')].filter((f) => getComputedStyle(f).display !== 'none').length, motor: !!document.querySelector('#cal noscript'), lugar: !!document.querySelector('[data-modulo="lugar"] img') }));
+    comprobar(r.h1 && r.sub && r.tit === '1' && r.fichas === 3 && r.motor && r.lugar, 'sin JavaScript: la portada tal cual, las tres fichas, el respaldo del 3D y el motor remite a su enlace y al teléfono', r);
     await ctx.close();
   }
   }

@@ -8,7 +8,7 @@
 <meta name="description" content="Tres apartamentos rurales (Mirador, Familiar y Deluxe con jacuzzi) y una piscina climatizada en Novellana (Cudillero, Asturias), junto a los acantilados de Cabo Vidío.">
 <meta property="og:title" content="Apartamentos Las Riberas · Junto a los acantilados de Cabo Vidío">
 <meta property="og:description" content="Apartamentos rurales con piscina climatizada en Novellana, Cudillero (Asturias).">
-<link rel="preload" as="image" type="image/avif" imagesrcset="img/fotos/fachada-recorte-480.avif 480w, img/fotos/fachada-recorte-800.avif 800w, img/fotos/fachada-recorte-1200.avif 1200w, img/fotos/fachada-recorte-1600.avif 1600w, img/fotos/fachada-recorte-1920.avif 1920w" imagesizes="(max-width: 699px) 260vw, (max-width: 1179px) 1180px, 100vw" fetchpriority="high">
+<link rel="preload" as="image" type="image/avif" imagesrcset="img/fotos/fachada-recorte-480.avif 480w, img/fotos/fachada-recorte-800.avif 800w, img/fotos/fachada-recorte-1200.avif 1200w, img/fotos/fachada-recorte-1600.avif 1600w, img/fotos/fachada-recorte-1920.avif 1920w" imagesizes="(max-width: 699px) 260vw, max(100vw, 1180px)" fetchpriority="high">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Apartamentos Las Riberas","description":"Apartamentos rurales con piscina climatizada junto a los acantilados de Cabo Vidío.","address":{"@type":"PostalAddress","streetAddress":"Vivigo s/n","addressLocality":"Oviñana, Cudillero","addressRegion":"Asturias","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":43.5773554,"longitude":-6.2490802},"telephone":["+34686498264"],"email":"info@apartamentoslasriberas.com","image":"img/og.jpg","sameAs":["https://www.instagram.com/apartamentoslasriberas/","https://www.facebook.com/ApartamentosLasRiberas/"],"petsAllowed":true,"checkinTime":"15:30","checkoutTime":"11:00","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina climatizada cubierta","value":true},{"@type":"LocationFeatureSpecification","name":"Calefacción por suelo radiante","value":true},{"@type":"LocationFeatureSpecification","name":"Wifi","value":true},{"@type":"LocationFeatureSpecification","name":"Aparcamiento","value":true}]}</script>
 <!-- script bloqueante: clase «js», entrar siempre arriba (checklist 12), ?sin-webgl y el mando de maqueta. -->
 <script>
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..700&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&family=Inconsolata:wdth,wght@75..125,400..700&display=swap">
 <link rel="stylesheet" href="css/base.css?v=8e0787d8">
-<link rel="stylesheet" href="css/estilos.css?v=19de178c">
+<link rel="stylesheet" href="css/estilos.css?v=8ee909ef">
 <link rel="stylesheet" href="css/lugar.css?v=57df1d06">
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="marca/favicon-32.png" sizes="32x32" type="image/png">
@@ -116,23 +116,21 @@
 
 <main id="principal">
 
-<!-- ============ 1. PORTADA «La luz de Vidio» (js/portada.js, LasRiberas.portada). Capas, de atrás adelante: el cielo
-     (de día o de noche con la hora real de Cudillero), el titular, el faro del logo redibujado, la fachada SIN su cielo
-     y el haz. Al girar, el haz enciende el titular y la fachada por donde pasa (dos copias recortadas por la cuña del
-     haz: máscara, no un foco encima). El HTML de [data-modulo="portada"] es el respaldo (sin JS, con movimiento
-     reducido y en la versión sobria): la misma escena con el haz quieto. La fachada es el LCP (se precarga). ============ -->
+<!-- ============ 1. PORTADA «La casa junto al mar» (js/portada.js, LasRiberas.portada). La portada A que eligió la dueña, SIN el
+     cambio de luz: un cielo de día, fijo, a cualquier hora (nada de reloj, estrellas, ventanas encendidas ni gesto de
+     arrastrar). Capas, de atrás adelante: cielo (0), velo (2), titular (4) y la fachada SIN su cielo (3). El HTML es el
+     respaldo (sin JS y con movimiento reducido es la misma escena quieta); el JS solo coloca la fachada por debajo del
+     texto y separa las capas al bajar. La fachada es el LCP (se precarga). ============ -->
 <section id="portada" class="portada" aria-labelledby="t-portada">
   <div class="portada__escena" data-modulo="portada">
     <div class="portada__cielo" aria-hidden="true"></div>
+    <div class="portada__velo" aria-hidden="true"></div>
     <div class="portada__texto">
-      <h1 id="t-portada" class="portada__tit"><span class="portada__pre">Apartamentos rurales</span> <span class="portada__l">Junto al faro</span> <span class="portada__l">de Cabo Vidio</span></h1>
-      <p class="portada__sub">Apartamentos para dos, cuatro o seis y una piscina climatizada en Oviñana (Cudillero), a pocos pasos de los acantilados.</p>
-      <p class="portada__acc"><a class="btn btn--luz" href="#reservar">Ver fechas</a><a class="btn btn--linea-clara" href="#apartamentos">Los apartamentos</a></p>
+      <h1 id="t-portada" class="portada__tit"><span class="portada__pre">Apartamentos rurales</span> <span class="portada__l">Junto a los acantilados</span> <span class="portada__l">de Cabo Vidío</span></h1>
+      <p class="portada__sub">Una estancia para disfrutar de la tranquilidad y de los paseos junto al mar, en Novellana (Cudillero). Apartamentos para dos, cuatro o seis personas, con piscina climatizada.</p>
+      <p class="portada__acc"><a class="btn btn--luz" href="#reservar">Reserva con nosotros</a><a class="btn btn--linea-clara" href="#apartamentos">Los apartamentos</a></p>
     </div>
-    <svg class="portada__faro" viewBox="0 0 324.04 529" data-lx="0.5000" data-ly="0.2476" aria-hidden="true" focusable="false"><defs><linearGradient id="faro-sombra" x1="0" y1="0" x2="1" y2="0"><stop class="faro__s1" offset="0"/><stop class="faro__s1" offset=".46"/><stop class="faro__s2" offset="1"/></linearGradient></defs><path class="faro__cuerpo" fill="url(#faro-sombra)" d="M151.02 29.00V13.00A11.00 11.00 0 0 1 173.02 13.00V29.00ZM97.52 82.00V81.50A64.50 59.00 0 0 1 226.52 81.50V82.00ZM94.02 81.50H230.02A10.00 10.00 0 0 1 240.02 91.50V91.50A10.00 10.00 0 0 1 230.02 101.50H94.02A10.00 10.00 0 0 1 84.02 91.50V91.50A10.00 10.00 0 0 1 94.02 81.50ZM84.02 160.50H240.02A12.00 12.00 0 0 1 252.02 172.50V179.50A12.00 12.00 0 0 1 240.02 191.50H84.02A12.00 12.00 0 0 1 72.02 179.50V172.50A12.00 12.00 0 0 1 84.02 160.50ZM84.02 191.00H240.02L282.04 529.00H42.00Z"/><path class="faro__luz" d="M100.02 101.00H224.02V161.00H100.02Z"/></svg>
-    <div class="portada__haz" aria-hidden="true"><span class="portada__cono"></span></div>
-    <div class="portada__foto"><picture data-foto="fachada-recorte"><source type="image/avif" srcset="img/fotos/fachada-recorte-480.avif 480w, img/fotos/fachada-recorte-800.avif 800w, img/fotos/fachada-recorte-1200.avif 1200w, img/fotos/fachada-recorte-1600.avif 1600w, img/fotos/fachada-recorte-1920.avif 1920w" sizes="(max-width: 699px) 260vw, (max-width: 1179px) 1180px, 100vw"><img src="img/fotos/fachada-recorte-800.webp" srcset="img/fotos/fachada-recorte-480.webp 480w, img/fotos/fachada-recorte-800.webp 800w, img/fotos/fachada-recorte-1200.webp 1200w, img/fotos/fachada-recorte-1600.webp 1600w, img/fotos/fachada-recorte-1920.webp 1920w" sizes="(max-width: 699px) 260vw, (max-width: 1179px) 1180px, 100vw" width="1920" height="989" alt="La casa de Las Riberas: una planta con porche de madera y tejado de teja, y el pabellón de cristal de la piscina, con el prado delante" fetchpriority="high" loading="eager" decoding="async"></picture></div>
-    <span class="portada__destello" aria-hidden="true"></span>
+    <div class="portada__foto"><picture data-foto="fachada-recorte"><source type="image/avif" srcset="img/fotos/fachada-recorte-480.avif 480w, img/fotos/fachada-recorte-800.avif 800w, img/fotos/fachada-recorte-1200.avif 1200w, img/fotos/fachada-recorte-1600.avif 1600w, img/fotos/fachada-recorte-1920.avif 1920w" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)"><img src="img/fotos/fachada-recorte-800.webp" srcset="img/fotos/fachada-recorte-480.webp 480w, img/fotos/fachada-recorte-800.webp 800w, img/fotos/fachada-recorte-1200.webp 1200w, img/fotos/fachada-recorte-1600.webp 1600w, img/fotos/fachada-recorte-1920.webp 1920w" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)" width="1920" height="989" alt="La casa de Las Riberas: una planta con porche de madera y tejado de teja, y el pabellón de cristal de la piscina, con el prado delante" fetchpriority="high" loading="eager" decoding="async"></picture></div>
   </div>
 </section>
 
@@ -649,7 +647,7 @@
 <svg class="foco-haz" id="foco-haz" aria-hidden="true" focusable="false"><path class="foco-haz__cono"/><path class="foco-haz__marco"/></svg>
 
 <!-- los módulos: la portada (Web) y el 3D (Lugar 3D). Si falta el de Lugar, la página no falla: se queda el respaldo -->
-<script src="js/portada.js?v=2f8e4012" defer></script>
+<script src="js/portada.js?v=40a0675b" defer></script>
 <script src="js/lugar.js?v=0adaf7a7" defer></script>
 <!-- la web -->
 <script src="js/reserva.js?v=458234dd" defer></script>
