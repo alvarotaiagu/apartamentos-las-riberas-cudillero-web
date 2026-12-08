@@ -249,7 +249,7 @@ try {
         amplia: +(img.getBoundingClientRect().width / +img.getAttribute('width')).toFixed(3),   // frente al ORIGINAL (1920), no al candidato del srcset
         h1BajoCab: h1.top >= cab.bottom - 1,
         subYbotonesLibres: [h1, sub, ...b].every((x) => x.bottom <= tejado + 2),
-        fotoAbajo: foto.top < esc.bottom - 40 && foto.bottom >= esc.bottom - 2,
+        fotoAbajo: foto.top < esc.bottom - 40 && foto.bottom >= esc.bottom - 2 && foto.left <= esc.left + 1 && foto.right >= esc.right - 1,
         sinLuz: !document.querySelector('.portada__faro, .portada__haz, .portada__luz, .portada__destello, .ha-reloj, .ha-estrellas'),
         botones: b.length >= 1 && b.every((x) => x.right <= innerWidth + 1 && x.height >= 44),
         sinScroll: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
