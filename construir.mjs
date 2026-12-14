@@ -250,8 +250,11 @@ function alrededor() {
   const H = Math.round((maxY - minY) * s + 2 * my + 30);
   const X = (x) => +(mx + (x - minX) * s).toFixed(1), Y = (y) => +(my + 20 + (y - minY) * s).toFixed(1);
   const casa = { x: X(0), y: Y(0) };
-  const lado = (p) => (p.x > 0 ? 'der' : 'izq');
-  const marcas = pts.map((p) => `<g class="al-sitio" data-ruta="${p.id}" transform="translate(${X(p.x)} ${Y(p.y)})"><circle r="6"/><text class="al-et al-et--${lado(p)}" x="${p.x > 0 ? 12 : -12}" y="${p.y < 0.5 ? -12 : 24}">${esc(R.destinos[p.id].nombre.replace('Faro y acantilados de ', ''))}</text></g>`).join('');
+  // etiqueta a la derecha del punto; si no cabe antes del borde del dibujo (el aeropuerto), va encima y acabada en el punto
+  const nombreDe = (p) => R.destinos[p.id].nombre.replace('Faro y acantilados de ', '');
+  const sale = (p) => p.x > 0 && X(p.x) + 12 + nombreDe(p).length * 10.2 > W - 8;
+  const lado = (p) => (p.x > 0 && !sale(p) ? 'der' : 'izq');
+  const marcas = pts.map((p) => `<g class="al-sitio" data-ruta="${p.id}" transform="translate(${X(p.x)} ${Y(p.y)})"><circle r="6"/><text class="al-et al-et--${lado(p)}" x="${sale(p) ? 12 : p.x > 0 ? 12 : -12}" y="${sale(p) ? -26 : p.y < 0.5 ? -12 : 24}">${esc(nombreDe(p))}</text></g>`).join('');
   const kmBarra = 5 * s;
   const dibujo = `      <figure class="al-mapa" aria-hidden="true">
         <svg class="al-svg" viewBox="0 0 ${W} ${H}" data-casa="${casa.x},${casa.y}" focusable="false">
