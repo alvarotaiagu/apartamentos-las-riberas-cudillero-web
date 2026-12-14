@@ -189,21 +189,116 @@
   /* ============ 9. alrededor: elegir un sitio lo marca en el dibujo y saca un haz corto desde la casa ============ */
   const alSvg = $('.al-svg');
   const alBtns = $$('.al-btn');
+  /* La cámara (solo en el móvil): el dibujo abarca unos 40 km (Luarca al oeste, el aeropuerto al este) y a 343 px de ancho lo
+     cercano (el faro, Oviñana, la playa) queda en un trocito. Aquí el viewBox se ajusta a la casa y al sitio elegido (con un
+     mínimo de ~11 km) y --k (unidades por píxel) deja los textos y los puntos de tamaño fijo en pantalla. */
+  const alMovil = matchMedia('(max-width: 699px)');
+  const ASP = 5 / 7, MIN_W = 240;
+  const alOrig = alSvg ? { vb: alSvg.getAttribute('viewBox'), et: $$('.al-et', alSvg).map((t) => [t, t.getAttribute('x'), t.getAttribute('y'), t.classList.contains('al-et--izq')]) } : null;
+  let alId = 'vidio', alVista = null, alRaf = 0;
+  const alPos = (g) => { const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(g.getAttribute('transform')); return [+m[1], +m[2]]; };
+  function alPoner(v) {
+    alSvg.setAttribute('viewBox', `${v.x.toFixed(1)} ${v.y.toFixed(1)} ${v.w.toFixed(1)} ${v.h.toFixed(1)}`);
+    const k = v.w / Math.max(280, alSvg.clientWidth || 343);
+    alSvg.style.setProperty('--k', k.toFixed(3));
+    alSvg.dataset.k = k.toFixed(3);
+    // al alejar (Luarca, el aeropuerto) el grupo cercano se amontona: solo lleva etiqueta el elegido
+    const lejos = k > 1.15;
+    alSvg.classList.toggle('al-lejos', lejos);
+    const [cx, cy] = alSvg.dataset.casa.split(',').map(Number);
+    const sitios = $$('.al-sitio', alSvg).map((g) => {
+      const [sx, sy] = alPos(g);
+      const ve = sx >= v.x && sx <= v.x + v.w && sy >= v.y && sy <= v.y + v.h;   // lo que queda fuera de la vista, oculto
+      g.style.display = ve ? '' : 'none';
+      return { g, sx, sy, ve, t: $('.al-et', g), el: g.classList.contains('es-elegido') };
+    });
+    // colocar las etiquetas sin que se pisen: se mide cada texto y se prueban los cuatro lados (hacia fuera de la casa primero)
+    const casaT = $('.al-casa text', alSvg);
+    casaT.setAttribute('y', (22 * k).toFixed(1));
+    const cl = casaT.getComputedTextLength();
+    const puestos = [{ x0: cx - cl / 2 - 2 * k, x1: cx + cl / 2 + 2 * k, y0: cy + 11 * k, y1: cy + 26 * k }, { x0: cx - 10 * k, x1: cx + 10 * k, y0: cy - 10 * k, y1: cy + 10 * k }];
+    sitios.forEach((q) => { if (q.ve) puestos.push({ x0: q.sx - 7 * k, x1: q.sx + 7 * k, y0: q.sy - 7 * k, y1: q.sy + 7 * k }); });
+    const choca = (a, b) => a.x0 < b.x1 && a.x1 > b.x0 && a.y0 < b.y1 && a.y1 > b.y0;
+    sitios.sort((a, b) => (b.el - a.el) || (Math.hypot(a.sx - cx, a.sy - cy) - Math.hypot(b.sx - cx, b.sy - cy)));
+    sitios.forEach((q) => {
+      if (!q.ve) return;
+      q.t.style.display = '';
+      if (lejos && !q.el) return;   // el CSS la oculta
+      const len = q.t.getComputedTextLength(), alto = (q.el ? 14 : 12.5) * k;
+      const fuera = q.sx >= cx, arribaPrimero = q.sy < cy + 10;
+      let elegida = null, enVista = null, primera = null;
+      for (const dcha of [fuera, !fuera]) {
+        for (const arriba of arribaPrimero ? [true, false] : [false, true]) {
+          const x0 = dcha ? q.sx + 9 * k : q.sx - 9 * k - len, base = q.sy + (arriba ? -8 * k : 17 * k);
+          const r = { x0: x0 - 1.5 * k, x1: x0 + len + 1.5 * k, y0: base - alto * 0.8, y1: base + alto * 0.25 };
+          const c = { dcha, base, r };
+          if (!primera) primera = c;
+          const cabe = r.x0 >= v.x + 1 && r.x1 <= v.x + v.w - 1 && r.y0 >= v.y + 1 && r.y1 <= v.y + v.h - 1;
+          if (cabe && !enVista) enVista = c;
+          if (cabe && !puestos.some((p) => choca(r, p))) { elegida = c; break; }
+        }
+        if (elegida) break;
+      }
+      if (!elegida && !q.el) { q.t.style.display = 'none'; return; }   // no cabe sin pisar a otra: se queda el punto solo
+      const c = elegida || enVista || primera;   // el elegido siempre lleva etiqueta: si no hay sitio libre, el lado que cabe en la vista
+      q.t.setAttribute('x', ((c.dcha ? 1 : -1) * 9 * k).toFixed(1));
+      q.t.setAttribute('y', (c.base - q.sy).toFixed(1));
+      q.t.classList.toggle('al-et--izq', !c.dcha);
+      puestos.push(c.r);
+    });
+    $('.al-casa text', alSvg).setAttribute('y', (22 * k).toFixed(1));
+  }
+  function alEnfocar(id, sinAnimar) {
+    const g = $$('.al-sitio', alSvg).find((x) => x.dataset.ruta === id);
+    if (!g) return;
+    const [cx, cy] = alSvg.dataset.casa.split(',').map(Number), [dx, dy] = alPos(g);
+    const bw = Math.abs(dx - cx), bh = Math.abs(dy - cy);
+    const w = Math.max(MIN_W, bw / 0.56, (bh / 0.56) / ASP);   // el 22 % de margen a cada lado: hay sitio para la etiqueta
+    const h = w * ASP, mx = (cx + dx) / 2, my = (cy + dy) / 2;
+    const meta = { x: mx - w / 2, y: my - h / 2, w, h };
+    cancelAnimationFrame(alRaf);
+    if (sinAnimar || quieto || !alVista) { alVista = meta; alPoner(meta); return; }
+    const ini = { ...alVista }, t0 = performance.now(), dur = 520;
+    const paso = (t) => {
+      const u = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - u, 3);
+      alVista = Object.fromEntries(['x', 'y', 'w', 'h'].map((k) => [k, ini[k] + (meta[k] - ini[k]) * e]));
+      alPoner(alVista);
+      if (u < 1) alRaf = requestAnimationFrame(paso);
+    };
+    alRaf = requestAnimationFrame(paso);
+  }
+  function alModo() {
+    if (!alSvg) return;
+    cancelAnimationFrame(alRaf);
+    if (alMovil.matches) { alSvg.dataset.camara = '1'; alVista = null; alEnfocar(alId, true); elegirSitio(alId); }
+    else {   // escritorio: el dibujo entero, como salió del servidor
+      delete alSvg.dataset.camara; alVista = null; alSvg.classList.remove('al-lejos'); $$('.al-sitio', alSvg).forEach((g) => { g.style.display = ''; });
+      alSvg.setAttribute('viewBox', alOrig.vb); alSvg.style.removeProperty('--k');
+      alOrig.et.forEach(([t, x, y, izq]) => { t.setAttribute('x', x); t.setAttribute('y', y); t.classList.toggle('al-et--izq', izq); });
+      $('.al-casa text', alSvg).setAttribute('y', '34');
+      elegirSitio(alId);
+    }
+  }
   function elegirSitio(id) {
+    alId = id;
     alBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.closest('li').dataset.ruta === id)));
     if (!alSvg) return;
     let dest = null;
     $$('.al-sitio', alSvg).forEach((g) => { const si = g.dataset.ruta === id; g.classList.toggle('es-elegido', si); if (si) dest = g; });
+    if (alSvg.dataset.camara) alEnfocar(id);
     const [cx, cy] = alSvg.dataset.casa.split(',').map(Number);
     const p = $('.al-haz path', alSvg);
     if (!dest || !p) return;
     const m = /translate\(([-\d.]+) ([-\d.]+)\)/.exec(dest.getAttribute('transform'));
     const dx = +m[1] - cx, dy = +m[2] - cy, L = Math.hypot(dx, dy) || 1;
-    const nx = -dy / L, ny = dx / L, w = Math.min(16, L * 0.22);
+    // el haz: ~14 px de ancho en pantalla (en el móvil, según el zoom de la cámara)
+    const ancho = alSvg.dataset.camara ? 7 * (+alSvg.dataset.k || 1) : 16;
+    const nx = -dy / L, ny = dx / L, w = Math.min(ancho, L * 0.22);
     p.setAttribute('d', `M0 0L${(dx + nx * w).toFixed(1)} ${(dy + ny * w).toFixed(1)}L${(dx - nx * w).toFixed(1)} ${(dy - ny * w).toFixed(1)}Z`);
   }
   alBtns.forEach((b) => b.addEventListener('click', () => elegirSitio(b.closest('li').dataset.ruta)));
-  if (alBtns.length) elegirSitio('vidio');
+  if (alSvg) { (alMovil.addEventListener ? alMovil.addEventListener('change', alModo) : alMovil.addListener(alModo)); document.addEventListener('riberas:resize', () => { if (alSvg.dataset.camara) alEnfocar(alId, true); }); }
+  if (alBtns.length) { elegirSitio('vidio'); alModo(); }
 
   /* ============ 10. cookies (y el mando se aparta mientras están) ============ */
   const ck = $('#cookies');
