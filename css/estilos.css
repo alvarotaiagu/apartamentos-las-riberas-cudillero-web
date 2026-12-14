@@ -114,7 +114,7 @@ body.menu .cab { color: var(--claro); background: transparent; box-shadow: none;
 .portada__ventanas i { position: absolute; left: calc(var(--x) * 1%); top: calc(var(--y) * 1%); width: calc(var(--w) * 1%); height: calc(var(--h) * 1%); border-radius: 1px;
   background: color-mix(in oklab, var(--luz) 78%, var(--bruma)); opacity: var(--v);
   box-shadow: 0 0 14px 4px color-mix(in oklab, var(--luz) 50%, transparent); }
-.portada__ventanas i.pab { background: color-mix(in oklab, var(--luz) 45%, transparent); box-shadow: 0 0 40px 10px color-mix(in oklab, var(--luz) 30%, transparent); opacity: calc(var(--v) * .8); }
+.portada__ventanas i.pab { border-radius: 2px; background: linear-gradient(180deg, color-mix(in oklab, var(--luz) 62%, transparent) 0%, color-mix(in oklab, var(--luz) 34%, transparent) 55%, color-mix(in oklab, var(--luz) 14%, transparent) 100%); box-shadow: inset 0 0 10px 2px color-mix(in oklab, var(--noche) 28%, transparent); opacity: calc(var(--v) * .85); filter: blur(.5px); }   /* los cristales del pabellón (cuatro paños entre los postes): luz de dentro, más fuerte arriba */
 
 /* el reloj: el instrumento del gesto (arrastrar la portada cambia la hora). Lo crea js/portada.js */
 .portada__reloj { position: absolute; z-index: 5; right: var(--gutter); bottom: clamp(16px, 2.4vw, 32px); }
@@ -432,7 +432,7 @@ picture[data-real] img { max-width: 800px; }
 .pie__h { font: 600 1rem/1.2 var(--letra-titular); color: var(--luz); margin-bottom: .8rem; }
 .pie__cols p { color: var(--claro-suave); line-height: 1.9; }
 .pie__cols p + p { margin-top: .6rem; }
-.pie__cols a { color: var(--claro); overflow-wrap: anywhere; }
+.pie__cols a { color: var(--claro); overflow-wrap: anywhere; display: inline-block; min-height: 24px; }   /* zona táctil ≥ 24 px (WCAG 2.5.8) */
 .pie__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: clamp(3rem, 6vw, 4.5rem); padding-top: 1.4rem; border-top: 1px solid var(--linea-clara); font-size: .92rem; color: var(--claro-suave); }
 .pie__legal nav { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; }
 .pie__legal a, .pie__legal button { color: var(--claro); background: none; border: 0; padding: .5rem 0; text-decoration: underline; text-underline-offset: .2em; cursor: pointer; font-size: inherit; }

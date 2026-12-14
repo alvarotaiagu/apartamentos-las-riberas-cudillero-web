@@ -17,6 +17,7 @@
 .legal dl { display: grid; grid-template-columns: max-content 1fr; gap: .45rem 1.4rem; margin: 1.2rem 0; padding: 1.2rem 1.3rem; background: var(--niebla); border-radius: var(--radio); }
 .legal dt { font-weight: 600; }
 .legal dd { margin: 0; overflow-wrap: anywhere; }
+.legal dd a { display: inline-block; min-height: 24px; }   /* zona táctil ≥ 24 px (WCAG 2.5.8) */
 .legal code { font-family: var(--letra-cifras); font-size: .95em; }
 .aviso { margin-top: 1rem; padding: .8rem 1rem; border-left: 4px solid var(--marino); background: color-mix(in oklab, var(--luz) 22%, var(--bruma)); border-radius: 0 var(--radio) var(--radio) 0; }
 .aviso-corto { font-weight: 700; color: var(--marino); }
