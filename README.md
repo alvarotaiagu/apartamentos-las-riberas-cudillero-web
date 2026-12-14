@@ -10,13 +10,14 @@ Datos: `ref/DATOS-LAS-RIBERAS.md` (lo que no está ahí va a `PENDIENTES.md` o s
 
 ## El concepto: «La luz de Vidio» (la portada ya no lleva el faro)
 
-**La portada (2026-12-08) es la «A» de los tres bocetos de portada, que eligió la dueña, SIN el cambio de luz.** Ella
-pidió que no se ponga nada de lo del cambio de luz y que se dé importancia a que es una estancia para disfrutar de la
-tranquilidad de los paseos junto al mar. Así que la portada es la casa, la fachada recortada (`scripts/portada-recorte.py`,
-sin su cielo) sobre un **cielo de día FIJO**, a cualquier hora: ni reloj, ni arrastrar para cambiar la hora, ni
-estrellas, ni ventanas encendidas, ni sol rasante, ni faro, ni haz. Titular «Junto a los acantilados de Cabo Vidío»,
-botón «Reserva con nosotros». Al bajar, las capas se separan (el titular sube más deprisa que la página, la fachada se
-queda atrás). El faro sigue en el resto de la web (logo, pie, «Del faro a la casa», Alrededor).
+**La portada es la «A» de los tres bocetos de portada, «La luz del día», que eligió la dueña (2026-12-08).** El 08-12 la
+pidió SIN el cambio de luz; **el 2026-12-14 pidió que vuelva CON él** (no se vuelve a quitar sin preguntarle). Es la casa,
+la fachada recortada (`scripts/portada-recorte.py`, sin su cielo), sobre un cielo que sigue **el sol real de Cudillero**:
+al amanecer y al atardecer el sol asoma tras el tejado y da luz dorada rasante en la fachada; de noche salen las estrellas
+y se encienden las ventanas y el pabellón de la piscina. **Arrastrando en horizontal** (ratón o dedo) se mueve la hora; al
+soltar, vuelve sola a la hora real. Abajo a la derecha, un reloj (deslizador con teclado). Sin faro, sin haz y sin el
+ritmo de 5 s: eso sí lo quitó. Titular «Junto a los acantilados de Cabo Vidío», botón «Reserva con nosotros». Al bajar, las
+capas se separan (el titular sube más deprisa que la página, la fachada se queda atrás). El faro sigue en el resto de la web (logo, pie, «Del faro a la casa», Alrededor).
 
 El resto de la web hereda el haz **con mesura**: un **haz corto** (una cuña de luz que se abre hacia la palabra) marca
 lo activo (el enlace de la cabecera, el apartamento elegido, la estancia que se ve, el sitio elegido en «Alrededor»), el
@@ -55,9 +56,12 @@ Contrato con Lugar 3D: `--fondo`, `--superficie`, `--texto`, `--texto-suave`, `-
 
 ## Las secciones
 
-1. **Portada «La casa junto al mar»** (`js/portada.js`, `LasRiberas.portada`). Cielo de día fijo: sin hora, sin gesto de
-   arrastrar, sin faro. El HTML es el respaldo (sin JS y con movimiento reducido es la misma escena); el JS solo coloca la
-   fachada por debajo del texto y separa las capas al bajar. `?hora=` ya no cambia la portada (el 3D sí lo acepta).
+1. **Portada «La luz del día»** (`js/portada.js`, `LasRiberas.portada`). El sol de AHORA en Cudillero (SunCalc, altura y
+   acimut) da el cielo (`--c0..--c3`), la noche (`--n`), la luz dorada (`--d`) y las ventanas (`--v`). `?hora=noche|dia|
+   amanecer|atardecer|AAAA-MM-DDTHH:MM` para mirarla a otra hora. Gesto: arrastrar en horizontal mueve la hora (toda la
+   anchura ≈ 18 h), con inercia y vuelta a la hora real. Movimiento reducido: el gesto sigue (es contenido), sin inercia.
+   Sobria: sin gesto ni reloj, solo «el sol sale a las… y se pone a las…». El HTML es el respaldo (sin JS: mediodía quieto);
+   el reloj lo crea el JS. Sin faro ni haz.
 2. **Tres tipos de apartamento**: un selector a la izquierda (cifra grande de personas; el elegido, con el haz corto) y
    la ficha: foto (como mucho 800 px), cifras grandes (personas, dormitorios, baños), lo propio de cada uno con icono
    propio (vistas al faro; dos baños; hidromasaje con sidra y bombones), «Ver fechas de este» (baja a Reservar y dice

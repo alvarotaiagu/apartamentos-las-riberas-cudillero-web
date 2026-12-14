@@ -285,7 +285,7 @@ function jsonld() {
     geo: { '@type': 'GeoCoordinates', latitude: C.lat, longitude: C.lon },
     telephone: C.telefonos.map((t) => t.tel), email: C.correo, image: 'img/og.jpg',
     sameAs: [C.instagram, C.facebook], petsAllowed: true, checkinTime: '15:30', checkoutTime: '11:00',
-    amenityFeature: ['Piscina climatizada cubierta', 'Calefacción por suelo radiante', 'Wifi', 'Aparcamiento'].map((n) => ({ '@type': 'LocationFeatureSpecification', name: n, value: true })),
+    amenityFeature: ['Piscina climatizada cubierta', 'Calefacción por suelo radiante', 'Wifi', 'Aparcamiento exterior gratuito'].map((n) => ({ '@type': 'LocationFeatureSpecification', name: n, value: true })),
   };
   return `<script type="application/ld+json">${JSON.stringify(o).replace(/</g, '\u003c')}</script>`;
 }

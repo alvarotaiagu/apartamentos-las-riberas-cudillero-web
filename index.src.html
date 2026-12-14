@@ -18,21 +18,27 @@
 
 <main id="principal">
 
-<!-- ============ 1. PORTADA «La casa junto al mar» (js/portada.js, LasRiberas.portada). La portada A que eligió la dueña, SIN el
-     cambio de luz: un cielo de día, fijo, a cualquier hora (nada de reloj, estrellas, ventanas encendidas ni gesto de
-     arrastrar). Capas, de atrás adelante: cielo (0), velo (2), titular (4) y la fachada SIN su cielo (3). El HTML es el
-     respaldo (sin JS y con movimiento reducido es la misma escena quieta); el JS solo coloca la fachada por debajo del
-     texto y separa las capas al bajar. La fachada es el LCP (se precarga). ============ -->
+<!-- ============ 1. PORTADA «La luz del día» (js/portada.js, LasRiberas.portada). La portada A que eligió la dueña, CON el cambio
+     de luz (lo pidió otra vez el 2026-12-14): el cielo y la casa siguen el sol real de Cudillero (amanecer y atardecer con
+     luz rasante dorada, estrellas y ventanas encendidas de noche) y arrastrar en horizontal mueve la hora. SIN faro ni haz.
+     Capas, de atrás adelante: cielo (0: degradado, estrellas, resplandor y sol), velo (2), fachada SIN su cielo (3: la foto,
+     su copia dorada y las ventanas), titular (4) y el reloj (5, lo crea el JS). El HTML es el respaldo (sin JS y con
+     movimiento reducido es mediodía quieto); el JS pone la hora, el gesto y las capas que se separan al bajar.
+     La fachada es el LCP (se precarga). ============ -->
 <section id="portada" class="portada" aria-labelledby="t-portada">
   <div class="portada__escena" data-modulo="portada">
-    <div class="portada__cielo" aria-hidden="true"></div>
+    <div class="portada__cielo" aria-hidden="true"><span class="portada__estrellas"></span><span class="portada__resplandor"></span><span class="portada__sol"></span></div>
     <div class="portada__velo" aria-hidden="true"></div>
     <div class="portada__texto">
       <h1 id="t-portada" class="portada__tit"><span class="portada__pre">Apartamentos rurales</span> <span class="portada__l">Junto a los acantilados</span> <span class="portada__l">de Cabo Vidío</span></h1>
       <p class="portada__sub">Una estancia para disfrutar de la tranquilidad y de los paseos junto al mar, en Oviñana (Cudillero). Apartamentos para dos, cuatro o seis personas, con piscina climatizada.</p>
       <p class="portada__acc"><a class="btn btn--luz" href="#reservar">Reserva con nosotros</a><a class="btn btn--linea-clara" href="#apartamentos">Los apartamentos</a></p>
     </div>
-    <div class="portada__foto"><img data-foto="fachada-recorte" alt="La casa de Las Riberas: una planta con porche de madera y tejado de teja, y el pabellón de cristal de la piscina, con el prado delante" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)" fetchpriority="high" loading="eager"></div>
+    <div class="portada__foto">
+      <img data-foto="fachada-recorte" alt="La casa de Las Riberas: una planta con porche de madera y tejado de teja, y el pabellón de cristal de la piscina, con el prado delante" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)" fetchpriority="high" loading="eager">
+      <span class="portada__dorada" aria-hidden="true"><img data-foto="fachada-recorte" alt="" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)" loading="eager"></span>
+      <span class="portada__ventanas" aria-hidden="true"><i style="--x:12.0;--y:49.1;--w:2.3;--h:3.7"></i><i style="--x:20.8;--y:49.1;--w:2.1;--h:3.7"></i><i style="--x:26.1;--y:49.1;--w:2.3;--h:3.7"></i><i style="--x:34.7;--y:49.3;--w:1.5;--h:3.4"></i><i style="--x:43.6;--y:49.3;--w:1.7;--h:3.4"></i><i style="--x:47.2;--y:49.3;--w:1.7;--h:3.4"></i><i style="--x:57.9;--y:49.1;--w:2.0;--h:3.7"></i><i style="--x:63.4;--y:48.9;--w:2.8;--h:3.9"></i><i class="pab" style="--x:75.6;--y:47.8;--w:18.6;--h:9.2"></i></span>
+    </div>
   </div>
 </section>
 

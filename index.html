@@ -9,7 +9,7 @@
 <meta property="og:title" content="Apartamentos Las Riberas · Junto a los acantilados de Cabo Vidío">
 <meta property="og:description" content="Apartamentos rurales con piscina climatizada en Oviñana, Cudillero (Asturias).">
 <link rel="preload" as="image" type="image/avif" imagesrcset="img/fotos/fachada-recorte-480.avif 480w, img/fotos/fachada-recorte-800.avif 800w, img/fotos/fachada-recorte-1200.avif 1200w, img/fotos/fachada-recorte-1600.avif 1600w, img/fotos/fachada-recorte-1920.avif 1920w" imagesizes="(max-width: 699px) 260vw, max(100vw, 1180px)" fetchpriority="high">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Apartamentos Las Riberas","description":"Apartamentos rurales con piscina climatizada junto a los acantilados de Cabo Vidío.","address":{"@type":"PostalAddress","streetAddress":"Vivigo s/n","addressLocality":"Oviñana, Cudillero","addressRegion":"Asturias","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":43.5773554,"longitude":-6.2490802},"telephone":["+34686498264"],"email":"info@apartamentoslasriberas.com","image":"img/og.jpg","sameAs":["https://www.instagram.com/apartamentoslasriberas/","https://www.facebook.com/ApartamentosLasRiberas/"],"petsAllowed":true,"checkinTime":"15:30","checkoutTime":"11:00","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina climatizada cubierta","value":true},{"@type":"LocationFeatureSpecification","name":"Calefacción por suelo radiante","value":true},{"@type":"LocationFeatureSpecification","name":"Wifi","value":true},{"@type":"LocationFeatureSpecification","name":"Aparcamiento","value":true}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LodgingBusiness","name":"Apartamentos Las Riberas","description":"Apartamentos rurales con piscina climatizada junto a los acantilados de Cabo Vidío.","address":{"@type":"PostalAddress","streetAddress":"Vivigo s/n","addressLocality":"Oviñana, Cudillero","addressRegion":"Asturias","addressCountry":"ES"},"geo":{"@type":"GeoCoordinates","latitude":43.5773554,"longitude":-6.2490802},"telephone":["+34686498264"],"email":"info@apartamentoslasriberas.com","image":"img/og.jpg","sameAs":["https://www.instagram.com/apartamentoslasriberas/","https://www.facebook.com/ApartamentosLasRiberas/"],"petsAllowed":true,"checkinTime":"15:30","checkoutTime":"11:00","amenityFeature":[{"@type":"LocationFeatureSpecification","name":"Piscina climatizada cubierta","value":true},{"@type":"LocationFeatureSpecification","name":"Calefacción por suelo radiante","value":true},{"@type":"LocationFeatureSpecification","name":"Wifi","value":true},{"@type":"LocationFeatureSpecification","name":"Aparcamiento exterior gratuito","value":true}]}</script>
 <!-- script bloqueante: clase «js», entrar siempre arriba (checklist 12), ?sin-webgl y el mando de maqueta. -->
 <script>
 (function (d) {
@@ -34,7 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..700&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&family=Inconsolata:wdth,wght@75..125,400..700&display=swap">
 <link rel="stylesheet" href="css/base.css?v=8e0787d8">
-<link rel="stylesheet" href="css/estilos.css?v=781edd94">
+<link rel="stylesheet" href="css/estilos.css?v=ccbe7494">
 <link rel="stylesheet" href="css/lugar.css?v=5eef4c98">
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="marca/favicon-32.png" sizes="32x32" type="image/png">
@@ -116,21 +116,27 @@
 
 <main id="principal">
 
-<!-- ============ 1. PORTADA «La casa junto al mar» (js/portada.js, LasRiberas.portada). La portada A que eligió la dueña, SIN el
-     cambio de luz: un cielo de día, fijo, a cualquier hora (nada de reloj, estrellas, ventanas encendidas ni gesto de
-     arrastrar). Capas, de atrás adelante: cielo (0), velo (2), titular (4) y la fachada SIN su cielo (3). El HTML es el
-     respaldo (sin JS y con movimiento reducido es la misma escena quieta); el JS solo coloca la fachada por debajo del
-     texto y separa las capas al bajar. La fachada es el LCP (se precarga). ============ -->
+<!-- ============ 1. PORTADA «La luz del día» (js/portada.js, LasRiberas.portada). La portada A que eligió la dueña, CON el cambio
+     de luz (lo pidió otra vez el 2026-12-14): el cielo y la casa siguen el sol real de Cudillero (amanecer y atardecer con
+     luz rasante dorada, estrellas y ventanas encendidas de noche) y arrastrar en horizontal mueve la hora. SIN faro ni haz.
+     Capas, de atrás adelante: cielo (0: degradado, estrellas, resplandor y sol), velo (2), fachada SIN su cielo (3: la foto,
+     su copia dorada y las ventanas), titular (4) y el reloj (5, lo crea el JS). El HTML es el respaldo (sin JS y con
+     movimiento reducido es mediodía quieto); el JS pone la hora, el gesto y las capas que se separan al bajar.
+     La fachada es el LCP (se precarga). ============ -->
 <section id="portada" class="portada" aria-labelledby="t-portada">
   <div class="portada__escena" data-modulo="portada">
-    <div class="portada__cielo" aria-hidden="true"></div>
+    <div class="portada__cielo" aria-hidden="true"><span class="portada__estrellas"></span><span class="portada__resplandor"></span><span class="portada__sol"></span></div>
     <div class="portada__velo" aria-hidden="true"></div>
     <div class="portada__texto">
       <h1 id="t-portada" class="portada__tit"><span class="portada__pre">Apartamentos rurales</span> <span class="portada__l">Junto a los acantilados</span> <span class="portada__l">de Cabo Vidío</span></h1>
       <p class="portada__sub">Una estancia para disfrutar de la tranquilidad y de los paseos junto al mar, en Oviñana (Cudillero). Apartamentos para dos, cuatro o seis personas, con piscina climatizada.</p>
       <p class="portada__acc"><a class="btn btn--luz" href="#reservar">Reserva con nosotros</a><a class="btn btn--linea-clara" href="#apartamentos">Los apartamentos</a></p>
     </div>
-    <div class="portada__foto"><picture data-foto="fachada-recorte"><source type="image/avif" srcset="img/fotos/fachada-recorte-480.avif 480w, img/fotos/fachada-recorte-800.avif 800w, img/fotos/fachada-recorte-1200.avif 1200w, img/fotos/fachada-recorte-1600.avif 1600w, img/fotos/fachada-recorte-1920.avif 1920w" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)"><img src="img/fotos/fachada-recorte-800.webp" srcset="img/fotos/fachada-recorte-480.webp 480w, img/fotos/fachada-recorte-800.webp 800w, img/fotos/fachada-recorte-1200.webp 1200w, img/fotos/fachada-recorte-1600.webp 1600w, img/fotos/fachada-recorte-1920.webp 1920w" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)" width="1920" height="989" alt="La casa de Las Riberas: una planta con porche de madera y tejado de teja, y el pabellón de cristal de la piscina, con el prado delante" fetchpriority="high" loading="eager" decoding="async"></picture></div>
+    <div class="portada__foto">
+      <picture data-foto="fachada-recorte"><source type="image/avif" srcset="img/fotos/fachada-recorte-480.avif 480w, img/fotos/fachada-recorte-800.avif 800w, img/fotos/fachada-recorte-1200.avif 1200w, img/fotos/fachada-recorte-1600.avif 1600w, img/fotos/fachada-recorte-1920.avif 1920w" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)"><img src="img/fotos/fachada-recorte-800.webp" srcset="img/fotos/fachada-recorte-480.webp 480w, img/fotos/fachada-recorte-800.webp 800w, img/fotos/fachada-recorte-1200.webp 1200w, img/fotos/fachada-recorte-1600.webp 1600w, img/fotos/fachada-recorte-1920.webp 1920w" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)" width="1920" height="989" alt="La casa de Las Riberas: una planta con porche de madera y tejado de teja, y el pabellón de cristal de la piscina, con el prado delante" fetchpriority="high" loading="eager" decoding="async"></picture>
+      <span class="portada__dorada" aria-hidden="true"><picture data-foto="fachada-recorte"><source type="image/avif" srcset="img/fotos/fachada-recorte-480.avif 480w, img/fotos/fachada-recorte-800.avif 800w, img/fotos/fachada-recorte-1200.avif 1200w, img/fotos/fachada-recorte-1600.avif 1600w, img/fotos/fachada-recorte-1920.avif 1920w" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)"><img src="img/fotos/fachada-recorte-800.webp" srcset="img/fotos/fachada-recorte-480.webp 480w, img/fotos/fachada-recorte-800.webp 800w, img/fotos/fachada-recorte-1200.webp 1200w, img/fotos/fachada-recorte-1600.webp 1600w, img/fotos/fachada-recorte-1920.webp 1920w" sizes="(max-width: 699px) 260vw, max(100vw, 1180px)" width="1920" height="989" alt="" loading="eager" decoding="async"></picture></span>
+      <span class="portada__ventanas" aria-hidden="true"><i style="--x:12.0;--y:49.1;--w:2.3;--h:3.7"></i><i style="--x:20.8;--y:49.1;--w:2.1;--h:3.7"></i><i style="--x:26.1;--y:49.1;--w:2.3;--h:3.7"></i><i style="--x:34.7;--y:49.3;--w:1.5;--h:3.4"></i><i style="--x:43.6;--y:49.3;--w:1.7;--h:3.4"></i><i style="--x:47.2;--y:49.3;--w:1.7;--h:3.4"></i><i style="--x:57.9;--y:49.1;--w:2.0;--h:3.7"></i><i style="--x:63.4;--y:48.9;--w:2.8;--h:3.9"></i><i class="pab" style="--x:75.6;--y:47.8;--w:18.6;--h:9.2"></i></span>
+    </div>
   </div>
 </section>
 
@@ -243,12 +249,12 @@
       <h3 class="comunes__tit">En los tres</h3>
       <ul class="comunes__lista">
         <li><svg class="ico" aria-hidden="true"><use href="#i-suelo"/></svg><b>Suelo radiante</b><span>Calefacción por el suelo</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-cocina"/></svg><b>Cocina equipada</b><span>Horno, microondas, lavavajillas, nevera, tostadora y menaje</span></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-cocina"/></svg><b>Cocina equipada</b><span>Horno, microondas, lavavajillas, nevera, tostadora, cafetera Nespresso e italiana y menaje</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-wifi"/></svg><b>Wifi y televisión</b></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-toalla"/></svg><b>Ropa de cama y toallas</b><span>Secador y artículos de aseo</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-cuna"/></svg><b>Cunas</b><span>Disponibles</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-lavadora"/></svg><b>Lavandería</b><span>Servicio de lavandería</span></li>
-        <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg><b>Aparcamiento</b></li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-coche"/></svg><b>Aparcamiento exterior gratuito</b></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-huella"/></svg><b>Mascotas</b><span>5 € por noche</span></li>
         <li><svg class="ico" aria-hidden="true"><use href="#i-nofumar"/></svg><b>Sin humo</b><span>Apartamentos para no fumadores</span></li>
       </ul>
@@ -647,7 +653,7 @@
 <svg class="foco-haz" id="foco-haz" aria-hidden="true" focusable="false"><path class="foco-haz__cono"/><path class="foco-haz__marco"/></svg>
 
 <!-- los módulos: la portada (Web) y el 3D (Lugar 3D). Si falta el de Lugar, la página no falla: se queda el respaldo -->
-<script src="js/portada.js?v=40a0675b" defer></script>
+<script src="js/portada.js?v=0594447f" defer></script>
 <script src="js/lugar.js?v=0adaf7a7" defer></script>
 <!-- la web -->
 <script src="js/reserva.js?v=458234dd" defer></script>

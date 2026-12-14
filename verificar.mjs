@@ -107,7 +107,7 @@ const lista = JSON.parse(leer('scripts/fotos-lista.json'));
   const portadaHtml = html.match(/<section id="portada"[\s\S]*?<\/section>/)[0];
   const portadaTxt = portadaHtml.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
   comprobar(/Junto a los acantilados de Cabo Vidío/.test(portadaTxt) && /Reserva con nosotros/.test(portadaTxt) && /tranquilidad y de los paseos junto al mar, en Oviñana/.test(portadaTxt) && !/faro|Novellana|Ver fechas/i.test(portadaTxt), 'portada A de la dueña: «Junto a los acantilados de Cabo Vidío», «Reserva con nosotros» y la tranquilidad y los paseos junto al mar en Oviñana; sin faro en el texto de la portada ni «Novellana» (es Oviñana)');
-  comprobar(!/ha-reloj|ha-estrellas|ha-ventanas|portada__faro|portada__haz|role="slider"/.test(portadaHtml) && !/altSol|nocheDe|SunCalc/.test(leer('js/portada.js')), 'portada sin nada del cambio de luz (ni reloj, ni estrellas, ni ventanas encendidas, ni cálculo del sol)');
+  comprobar(/portada__estrellas/.test(portadaHtml) && /portada__sol/.test(portadaHtml) && /portada__dorada/.test(portadaHtml) && /portada__ventanas/.test(portadaHtml) && !/portada__faro|portada__haz|portada__cono|portada__destello/.test(portadaHtml) && /function sol\(/.test(leer('js/portada.js')) && !/faro\.json|periodo_s|portada__haz|portada__faro/.test(leer('js/portada.js')), 'portada con el cambio de luz (estrellas, sol, luz dorada y ventanas encendibles, y el cálculo del sol en portada.js) y sin faro ni haz');
   comprobar(!/[—–]/.test(texto + alts), 'ni una raya (— ni –) en el texto visible, los alt ni las etiquetas');
   comprobar(/686 498 264/.test(texto) && !/626 467 401/.test(texto) && /tel:\+34686498264/.test(html) && /wa\.me\/34686498264/.test(html) && /info@apartamentoslasriberas\.com/.test(texto) && /Vivigo s\/n, Oviñana/.test(texto), 'contacto: un solo teléfono (el 626 467 401 se quitó a petición de la dueña), WhatsApp, correo y dirección de DATOS');
   comprobar(!/\b33(156|846)\b/.test(texto), 'el código postal no se escribe (su web da dos: por confirmar)');
@@ -250,14 +250,14 @@ try {
         h1BajoCab: h1.top >= cab.bottom - 1,
         subYbotonesLibres: [h1, sub, ...b].every((x) => x.bottom <= tejado + 2),
         fotoAbajo: foto.top < esc.bottom - 40 && foto.bottom >= esc.bottom - 2 && foto.left <= esc.left + 1 && foto.right >= esc.right - 1,
-        sinLuz: !document.querySelector('.portada__faro, .portada__haz, .portada__luz, .portada__destello, .ha-reloj, .ha-estrellas'),
+        sinFaro: !document.querySelector('.portada__faro, .portada__haz, .portada__luz, .portada__destello'),
         botones: b.length >= 1 && b.every((x) => x.right <= innerWidth + 1 && x.height >= 44),
         sinScroll: document.documentElement.scrollWidth <= document.documentElement.clientWidth,
         ctaVisible: b.every((x) => x.bottom <= innerHeight),
       };
     });
     const { amplia, ...resto } = r;
-    comprobar(Object.values(resto).every(Boolean) && amplia <= 1.001, `${w}×${h}: fachada cargada y sin ampliar (×${String(amplia).replace('.', ',')} en px CSS), titular bajo la cabecera, texto y botones por encima del tejado, la fachada anclada abajo, sin faro, haz, reloj ni estrellas, sin scroll lateral`, r);
+    comprobar(Object.values(resto).every(Boolean) && amplia <= 1.001, `${w}×${h}: fachada cargada y sin ampliar (×${String(amplia).replace('.', ',')} en px CSS), titular bajo la cabecera, texto y botones por encima del tejado, la fachada anclada abajo, sin faro ni haz, sin scroll lateral`, r);
     comprobar(page._errores.length === 0, `${w}×${h}: sin errores`, page._errores.slice(0, 3));
     await ctx.close();
   }
@@ -276,15 +276,30 @@ try {
     '.condiciones__tit', '.condiciones__lista dt', '.condiciones__lista dd', '.condiciones__lineas a',
     '.contacto__dir', '.contacto__lineas a', '.contacto__ruta', '.map-consent b', '.map-consent span:last-child', '.pie__h', '.pie__cols p', '.pie__cols a', '.pie__legal p', '.pie__legal a', '.pie__sub'];
   const grandes = new Set(['#portada h1', '#t-apartamentos', '#apto-mirador .apto__tit', '#apto-mirador .apto__cifras dd', '#t-piscina', '.estancia__tit', '#t-lugar', '.al-grupo__tit', '#t-resenas', '.condiciones__tit', '.cal__tit']);
+  {
+    // el cielo cambia con la hora: el texto de la portada se lee a mediodía, al amanecer, al atardecer y de noche
+    const { ctx, page } = await nueva({}, { script: sinCookies });
+    const selP = ['.portada__pre', '#portada h1', '.portada__sub', '#portada .btn--luz', '.portada__acc .btn--linea-clara', '.portada__hora', '.portada__estado'];
+    for (const h of ['dia', 'amanecer', 'atardecer', 'noche']) {
+      await page.goto(PAG + '&hora=' + h);
+      await page.waitForFunction(() => document.querySelector('[data-modulo="portada"]').dataset.montado === '1', null, { timeout: 5000 }).catch(() => {});
+      const cs = await contrastes(page, selP);
+      const malos = cs.filter(([s, c]) => c === 'falta' || c < (s === '#portada h1' ? 3 : 4.5));
+      const luz = await page.evaluate(() => { const e = document.querySelector('.portada__escena'), g = (v) => +getComputedStyle(e).getPropertyValue(v); return { n: g('--n'), d: g('--d'), v: g('--v') }; });
+      const esperado = { dia: luz.n === 0 && luz.d === 0, amanecer: luz.d > 0.5 && luz.n < 0.9, atardecer: luz.d > 0.5 && luz.n < 0.9, noche: luz.n === 1 && luz.v === 1 }[h];
+      comprobar(malos.length === 0 && esperado, `portada a la hora «${h}»: la luz es la que toca (${JSON.stringify(luz)}) y el texto se lee (≥ 4,5:1; 3:1 el titular)`, { malos, luz });
+    }
+    await ctx.close();
+  }
   for (const hora of ['dia']) {
     const { ctx, page } = await nueva({}, { script: sinCookies });
-    await page.goto(PAG + '&hora=noche');   // el cielo es fijo: pedir la noche no cambia nada
+    await page.goto(PAG + '&hora=dia');
     await page.waitForTimeout(300);
-    const luz = await page.evaluate(() => ({ n: getComputedStyle(document.getElementById('portada')).getPropertyValue('--n').trim(), noche: document.getElementById('portada').dataset.noche || '', c0: getComputedStyle(document.querySelector('.portada__escena')).getPropertyValue('--c0').trim() }));
+    const luz = await page.evaluate(() => ({ n: getComputedStyle(document.querySelector('.portada__escena')).getPropertyValue('--n').trim(), noche: document.getElementById('portada').dataset.noche || '' }));
     const n = luz.n || 'sin --n';
     const cs = await contrastes(page, sel);
     const malos = cs.filter(([s, c]) => c === 'falta' || c < (grandes.has(s) ? 3 : 4.5));
-    comprobar(luz.n === '' && luz.noche === '' && luz.c0 === '#23425C' && malos.length === 0, `cielo fijo de día aunque se pida ?hora=noche (${n}): contraste WCAG ≥ 4,5:1 (3:1 en rótulos grandes) en ${cs.length} parejas de texto`, malos);
+    comprobar(+luz.n === 0 && luz.noche === 'no' && malos.length === 0, `cielo de día con ?hora=dia (--n ${n}): contraste WCAG ≥ 4,5:1 (3:1 en rótulos grandes) en ${cs.length} parejas de texto`, malos);
     nota('peores: ' + cs.filter(([, c]) => c !== 'falta').sort((a, b) => a[1] - b[1]).slice(0, 4).map(([s, c]) => `${s} ${c}`).join(' · '));
     // cabecera: clara sobre la portada; al bajar, fondo bruma
     const c0 = await page.evaluate(() => getComputedStyle(document.querySelector('.cab__tel')).color);
@@ -630,15 +645,27 @@ try {
 
   /* ---------- 13. con movimiento, una vez y al final ---------- */
   if (toca(13)) {
-  console.log('\n13. Con movimiento (una vez): la portada sin gesto ni luz que cambie, las capas que se separan, la recarga a media página, titulares y el pie');
+  console.log('\n13. Con movimiento (una vez): la portada con su gesto de luz, las capas que se separan, la recarga a media página, titulares y el pie');
   {
     const { ctx, page } = await nueva({ reducedMotion: 'no-preference' }, { script: sinCookies });
     await page.goto(PAG + '&hora=noche');
     await page.waitForFunction(() => document.querySelector('[data-modulo="portada"]').dataset.montado === '1', null, { timeout: 5000 }).catch(() => {});
-    const luz0 = await page.evaluate(() => ({ montado: document.querySelector('[data-modulo="portada"]').dataset.montado, fondo: getComputedStyle(document.querySelector('.portada__cielo')).backgroundImage, ventanas: document.querySelectorAll('.ha-ventanas, .ha-reloj, .portada__faro').length }));
-    await page.waitForTimeout(700);
-    const luz1 = await page.evaluate(() => getComputedStyle(document.querySelector('.portada__cielo')).backgroundImage);
-    comprobar(luz0.montado === '1' && luz0.ventanas === 0 && luz0.fondo === luz1 && !/rgb\((8|11|12), /.test(luz1), 'portada con movimiento (y pidiendo la noche): montada, el cielo no cambia, sin reloj, ventanas encendidas ni faro', { luz0, luz1 });
+    const luz0 = await page.evaluate(() => { const e = document.querySelector('.portada__escena'), g = (v) => +getComputedStyle(e).getPropertyValue(v); return { montado: e.dataset.montado, n: g('--n'), v: g('--v'), ventana: +getComputedStyle(document.querySelector('.portada__ventanas i')).opacity, slider: !!document.querySelector('.portada__instr[role="slider"]'), faro: document.querySelectorAll('.portada__faro, .portada__haz').length }; });
+    comprobar(luz0.montado === '1' && luz0.n === 1 && luz0.v === 1 && luz0.ventana === 1 && luz0.slider && luz0.faro === 0, 'portada con movimiento (pidiendo la noche): montada, noche cerrada, ventanas encendidas, reloj deslizante y sin faro', luz0);
+    // el gesto con el ratón: arrastrar a un lado mueve la hora
+    const hora0 = await page.evaluate(() => document.querySelector('.portada__hora').textContent);
+    await page.mouse.move(700, 330); await page.mouse.down();   // zona de cielo: sin botones (el gesto no empieza sobre un botón)
+    for (let i = 1; i <= 10; i++) { await page.mouse.move(700 + i * 40, 333); await page.waitForTimeout(20); }
+    const durante = await page.evaluate(() => ({ h: document.querySelector('.portada__hora').textContent, arrastre: document.querySelector('.portada__escena').classList.contains('es-arrastre') }));
+    await page.mouse.up();
+    comprobar(durante.h !== hora0 && durante.arrastre, 'arrastrar con el ratón sobre la portada mueve la hora del día', { hora0, durante });
+    // con el teclado: el reloj es un deslizador
+    await page.locator('.portada__instr').focus();
+    const v0 = await page.evaluate(() => document.querySelector('.portada__instr').getAttribute('aria-valuenow'));
+    await page.keyboard.press('PageUp');
+    await page.waitForTimeout(100);
+    const v1 = await page.evaluate(() => document.querySelector('.portada__instr').getAttribute('aria-valuenow'));
+    comprobar(v0 !== v1, 'con teclado el reloj es un deslizador: Re Pág mueve la hora', { v0, v1 });
     // recarga a media página → arriba
     await page.mouse.move(640, 400);
     for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, 300); await page.waitForTimeout(40); }
@@ -656,13 +683,13 @@ try {
     await page.waitForFunction(() => document.querySelector('[data-modulo="portada"]').dataset.montado === '1', null, { timeout: 5000 }).catch(() => {});
     const cdp = await ctx.newCDPSession(page);
     const t = (type, x, y) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x, y }] });
-    const css0 = await page.evaluate(() => getComputedStyle(document.querySelector('.portada__cielo')).backgroundImage);
+    const hm0 = await page.evaluate(() => document.querySelector('.portada__hora').textContent);
     await t('touchStart', 80, 600);
     for (let i = 1; i <= 8; i++) { await t('touchMove', 80 + i * 25, 602); await page.waitForTimeout(25); }
+    const hm1 = await page.evaluate(() => document.querySelector('.portada__hora').textContent);
     await t('touchEnd');
-    await page.waitForTimeout(300);
-    const css1 = await page.evaluate(() => getComputedStyle(document.querySelector('.portada__cielo')).backgroundImage);
-    comprobar(css0 === css1 && !(await page.evaluate(() => document.querySelector('.es-arrastre, .es-girando'))), 'arrastrar en horizontal sobre la portada no cambia nada (no hay gesto de luz ni de faro)', { css0, css1 });
+    comprobar(hm0 !== hm1, 'arrastrar en horizontal con el dedo sobre la portada mueve la hora', { hm0, hm1 });
+    await page.waitForFunction(() => /^Hora real/.test(document.querySelector('.portada__estado').textContent) && /hora real/.test(document.querySelector('.portada__instr').getAttribute('aria-valuetext')), null, { timeout: 15000 }).then(() => comprobar(true, 'soltar: la portada vuelve sola a la hora real')).catch(() => comprobar(false, 'soltar: la portada vuelve sola a la hora real', { hm0 }));
     const y0 = await page.evaluate(() => scrollY);
     await t('touchStart', 200, 700);
     for (let i = 1; i <= 10; i++) { await t('touchMove', 200, 700 - i * 40); await page.waitForTimeout(16); }

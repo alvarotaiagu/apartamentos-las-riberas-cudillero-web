@@ -58,12 +58,12 @@
  ],
  "comunes": [
   {"icono": "suelo", "nombre": "Suelo radiante", "detalle": "Calefacción por el suelo"},
-  {"icono": "cocina", "nombre": "Cocina equipada", "detalle": "Horno, microondas, lavavajillas, nevera, tostadora y menaje"},
+  {"icono": "cocina", "nombre": "Cocina equipada", "detalle": "Horno, microondas, lavavajillas, nevera, tostadora, cafetera Nespresso e italiana y menaje"},
   {"icono": "wifi", "nombre": "Wifi y televisión", "detalle": null},
   {"icono": "toalla", "nombre": "Ropa de cama y toallas", "detalle": "Secador y artículos de aseo"},
   {"icono": "cuna", "nombre": "Cunas", "detalle": "Disponibles"},
   {"icono": "lavadora", "nombre": "Lavandería", "detalle": "Servicio de lavandería"},
-  {"icono": "coche", "nombre": "Aparcamiento", "detalle": null},
+  {"icono": "coche", "nombre": "Aparcamiento exterior gratuito", "detalle": null},
   {"icono": "huella", "nombre": "Mascotas", "detalle": "5 € por noche"},
   {"icono": "nofumar", "nombre": "Sin humo", "detalle": "Apartamentos para no fumadores"}
  ],
