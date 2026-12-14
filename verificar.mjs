@@ -58,7 +58,7 @@ for (const f of htmls) {
   const ids = [...s.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
   const rep = ids.filter((x, i) => ids.indexOf(x) !== i);
   comprobar(rep.length === 0, `${f}: ningún id repetido`, [...new Set(rep)]);
-  comprobar(!/<!--parte:/.test(s) && !/<!-- sin partes\//.test(s) && !/\{\{[A-Z_]+\}\}/.test(s) && !/<!--(apartamentos|vistazo|comunes|piscina|estancias|alrededor|alrededor-txt|resenas|acogida|condiciones|llegar|precarga-portada|jsonld|simbolo:[a-z_-]+)-->/.test(s), `${f}: todas las partes y datos incluidos`);
+  comprobar(!/<!--parte:/.test(s) && !/<!-- sin partes\//.test(s) && !/\{\{[A-Z_]+\}\}/.test(s) && !/<!--(apartamentos|vistazo|comunes|piscina|estancias|alrededor|alrededor-txt|resenas|acogida|condiciones|llegar|piscina-banda|precarga-portada|jsonld|simbolo:[a-z_-]+)-->/.test(s), `${f}: todas las partes y datos incluidos`);
   comprobar(!/[ÃÂ][\u0080-\u00BF]|\uFFFD/.test(s), `${f}: sin caracteres rotos`);
 }
 comprobar(['.nojekyll', '404.html', 'manifest.json', 'img/og.jpg', 'marca/favicon.svg', 'marca/favicon-32.png', 'marca/apple-touch-icon.png', 'marca/icono-512.png', 'marca/logo.svg', 'marca/logo-claro.svg', 'marca/palabra.svg', 'marca/simbolo.svg', 'marca/simbolo-claro.svg', 'marca/faro.svg', 'marca/faro-claro.svg', 'marca/marca.json'].every(existe), 'están .nojekyll, 404, manifest, og, favicons y el logo redibujado (logo, símbolo, palabra, faro)');
@@ -272,7 +272,7 @@ try {
     '.comunes__lista b', '.comunes__lista span', '.comunes__nota', '#t-piscina', '.piscina .sec-txt', '.piscina__datos dt', '.piscina__datos dd',
     '.estancias__indice a', '.estancias__n', '.estancia__tit', '.foto figcaption',
     '#t-lugar', '#lugar .sec-txt', '.lugar__respaldo figcaption', '.al-grupo__tit', '.al-nombre', '.al-dato .cifra', '.al-km', '.al-recta', '.alrededor__fino',
-    '#t-resenas', '.resenas__dato', '.real', '.busca__eti', '.busca__resumen', '.busca__pista', '.cal__tit', '.cal__dias button:not(:disabled)', '.cal__dias button:disabled', '.motor__vacio p', '.motor__fuera a', '.motor__nota', '#busca-ir', '#motor-sin-fechas',
+    '#t-resenas', '.resenas__nota-txt', '.resenas__dato', '.real', '.busca__eti', '.busca__resumen', '.busca__pista', '.cal__tit', '.cal__dias button:not(:disabled)', '.cal__dias button:disabled', '.motor__vacio p', '.motor__fuera a', '.motor__nota', '#busca-ir', '#motor-sin-fechas',
     '.condiciones__tit', '.condiciones__lista dt', '.condiciones__lista dd', '.condiciones__lineas a',
     '.contacto__dir', '.contacto__lineas a', '.contacto__ruta', '.map-consent b', '.map-consent span:last-child', '.pie__h', '.pie__cols p', '.pie__cols a', '.pie__legal p', '.pie__legal a', '.pie__sub'];
   const grandes = new Set(['#portada h1', '#t-apartamentos', '#apto-mirador .apto__tit', '#apto-mirador .apto__cifras dd', '#t-piscina', '.estancia__tit', '#t-lugar', '.al-grupo__tit', '#t-resenas', '.condiciones__tit', '.cal__tit']);

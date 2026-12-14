@@ -156,6 +156,18 @@ body.menu .cab { color: var(--claro); background: transparent; box-shadow: none;
    ===================================================================== */
 .sec { padding-block: clamp(4.5rem, 9vw, 8.5rem); }
 .sec-cab { max-width: 46rem; margin-bottom: clamp(2.2rem, 4vw, 3.5rem); }
+/* Banda del encabezado: cada sección empieza con su título sobre el azul noche de «Del faro a la casa» */
+.sec--banda { padding-top: 0; }
+.sec-banda { background: var(--noche); color: var(--claro); --foco: var(--luz); padding-block: clamp(2.6rem, 5vw, 4.4rem); margin-bottom: clamp(2.2rem, 4vw, 3.5rem); }
+.sec-banda .sec-cab { margin-bottom: 0; max-width: none; }
+.sec-banda .sec-txt { color: var(--claro-suave); }
+/* «Títulos claros» (botón de la esquina): el encabezado vuelve a ir sobre el fondo de su sección */
+.cab-claro .sec--banda { padding-top: clamp(4.5rem, 9vw, 8.5rem); }
+.cab-claro .acogida.sec--banda { padding-top: clamp(3rem, 6vw, 5.5rem); }
+.cab-claro .sec-banda { background: none; color: inherit; padding-block: 0; box-shadow: none; --foco: var(--marino); }
+.cab-claro .sec-banda .sec-txt { color: var(--texto-suave); }
+.cab-claro #lugar + .sec--banda > .sec-banda { box-shadow: none; }
+#lugar + .sec--banda > .sec-banda { box-shadow: inset 0 1px 0 var(--linea-clara); }   /* tras el 3D, que también es azul noche: una línea fina separa las dos */
 .sec-tit { font-size: clamp(2.1rem, 1.3rem + 2.8vw, 3.7rem); font-weight: 600; letter-spacing: -.035em; }
 .sec-txt { margin-top: 1rem; font-size: clamp(1.05rem, 1rem + .25vw, 1.2rem); color: var(--texto-suave); max-width: 40rem; }
 .foto-btn { display: block; width: 100%; padding: 0; border: 0; background: var(--niebla); cursor: zoom-in; overflow: hidden; border-radius: var(--radio); }
@@ -354,6 +366,7 @@ picture[data-real] img { max-width: 800px; }
 .resenas__nota .cifra { font-size: clamp(5.5rem, 3rem + 9vw, 11rem); line-height: .85; font-weight: 500; letter-spacing: -.04em; color: var(--noche); }
 .resenas__estrellas { display: flex; gap: .25rem; color: var(--marino); }
 .resenas__estrellas .ico { width: 22px; height: 22px; }
+.resenas__nota-txt { font: 600 clamp(1.5rem, 1.2rem + 1vw, 2.1rem)/1.15 var(--letra-titular); letter-spacing: -.02em; color: var(--noche); }
 .resenas__dato { margin-top: .9rem; color: var(--texto-suave); font-size: 1.1rem; }
 .resenas__txt .btn { margin-top: 1.6rem; }
 @media (max-width: 699px) { .resenas__in { grid-template-columns: 1fr; } }
@@ -464,6 +477,7 @@ picture[data-real] img { max-width: 800px; }
 .cookies__acc { display: flex; flex-wrap: wrap; gap: .6rem; }
 .mando { position: fixed; left: 16px; bottom: 16px; z-index: 100; padding: .35rem; border-radius: var(--radio-boton); background: var(--noche); color: var(--claro); --foco: var(--luz); box-shadow: 0 10px 30px color-mix(in oklab, var(--noche) 40%, transparent); }
 .mando:not([hidden]) { display: flex; align-items: center; gap: .3rem; }
+.mando--cab { left: auto; right: 16px; }
 .mando__eti { font-size: .82rem; padding: 0 .5rem; color: var(--claro-suave); }
 .mando button { min-height: 40px; padding: .4rem .9rem; border: 0; border-radius: var(--radio-boton); background: transparent; color: var(--claro); font-weight: 600; cursor: pointer; }
 .mando button[aria-pressed="true"] { background: var(--luz); color: var(--noche); }
@@ -500,14 +514,13 @@ picture[data-real] img { max-width: 800px; }
 .vistazo__tabla tbody th { font-weight: 600; width: 9rem; }
 
 /* ---------- acogida: «pet friendly» y cunas, a la vista ---------- */
-.acogida { padding-block: clamp(3rem, 6vw, 5.5rem); }
-.acogida__in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: clamp(1.5rem, 5vw, 5rem); align-items: center; }
-.acogida__lista { display: grid; gap: 1.8rem; }
+.acogida { padding-bottom: clamp(3rem, 6vw, 5.5rem); }
+.acogida__in { display: block; }
+.acogida__lista { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 1.8rem clamp(2rem, 5vw, 5rem); max-width: 60rem; }
 .acogida__lista li { display: grid; grid-template-columns: 44px 1fr; column-gap: 1.1rem; align-items: start; }
 .acogida__lista .ico { width: 44px; height: 44px; color: var(--marino); grid-row: 1 / 3; }
 .acogida__lista b { font: 600 1.25rem/1.2 var(--letra-titular); }
 .acogida__lista span { grid-column: 2; margin-top: .25rem; color: var(--texto-suave); line-height: 1.45; }
-@media (max-width: 899px) { .acogida__in { grid-template-columns: 1fr; } }
 
 /* ---------- pie: ayudas obligatorias (logos oficiales sobre su fondo blanco) ---------- */
 .pie__ayudas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 3.5rem); }

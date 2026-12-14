@@ -306,7 +306,8 @@
   const leer = () => { try { return localStorage.getItem(LLAVE); } catch (e) { return null; } };
   const guardar = (v) => { try { localStorage.setItem(LLAVE, v); } catch (e) {} };
   const mando = $('#mando');
-  const verMando = () => { if (mando && raiz.classList.contains('revision')) mando.hidden = !ck.hidden; };
+  const mandoCab = $('#mando-cab');
+  const verMando = () => { if (mando && raiz.classList.contains('revision')) mando.hidden = !ck.hidden; if (mandoCab) mandoCab.hidden = !ck.hidden; };
   const cerrarCk = (v) => { guardar(v); ck.hidden = true; verMando(); };
   $('#ck-si').addEventListener('click', () => cerrarCk('si'));
   $('#ck-no').addEventListener('click', () => cerrarCk('no'));
@@ -481,6 +482,22 @@
     verMando();
   }
   /* fin del MANDO DE MAQUETA */
+
+  /* ============ 16 bis. BOTÓN «Títulos» (temporal: la dueña decide viendo si los títulos van sobre banda azul noche o sobre claro).
+     Solo cambia una clase de <html>; la elección va en la dirección (?cab=claro) para poder enviarla. ============ */
+  if (mandoCab) {
+    const bots = $$('button[data-cab]', mandoCab);
+    const pintarCab = () => bots.forEach((b) => b.setAttribute('aria-pressed', String((b.dataset.cab === 'claro') === raiz.classList.contains('cab-claro'))));
+    bots.forEach((b) => b.addEventListener('click', () => {
+      raiz.classList.toggle('cab-claro', b.dataset.cab === 'claro');
+      const u = new URL(location.href);
+      if (b.dataset.cab === 'claro') u.searchParams.set('cab', 'claro'); else u.searchParams.delete('cab');
+      history.replaceState(null, '', u);
+      pintarCab();
+    }));
+    pintarCab();
+  }
+  /* fin del botón «Títulos» */
 
   /* ============ 17. resize de verdad (no el de la barra del móvil) ============ */
   let tRes = 0;

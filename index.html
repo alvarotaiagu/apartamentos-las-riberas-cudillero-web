@@ -24,6 +24,7 @@
   try {
     var q = new URLSearchParams(location.search);
     if (q.has('sin-webgl')) h.classList.add('sin-webgl');
+    if (q.get('cab') === 'claro') h.classList.add('cab-claro');   /* títulos de sección sobre fondo claro (botón «Títulos») */
     // MANDO DE MAQUETA (no viaja al cliente): solo con ?revision
     if (q.has('revision')) {
       h.classList.add('revision');
@@ -36,7 +37,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Parkinsans:wght@300..700&family=Radio+Canada+Big:ital,wght@0,400..700;1,400..700&family=Inconsolata:wdth,wght@75..125,400..700&display=swap">
 <link rel="stylesheet" href="css/base.css?v=86b7fd86">
-<link rel="stylesheet" href="css/estilos.css?v=cea6664f">
+<link rel="stylesheet" href="css/estilos.css?v=6aed755e">
 <link rel="stylesheet" href="css/lugar.css?v=ddc84030">
 <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="marca/favicon-32.png" sizes="32x32" type="image/png">
@@ -145,12 +146,14 @@
 <!-- ============ 2. Tres apartamentos: un selector (el elegido lo marca un haz corto) y la ficha con cifras grandes, lo
      propio de cada uno con icono propio y «Ver fechas de este». Debajo, lo que tienen los tres, una sola vez. Sin JS (y
      en la sobria) se ven las tres fichas seguidas. Datos: data/riberas.json → construir.mjs ============ -->
-<section id="apartamentos" class="sec apartamentos" aria-labelledby="t-apartamentos">
-  <div class="env">
-    <header class="sec-cab">
+<section id="apartamentos" class="sec sec--banda apartamentos" aria-labelledby="t-apartamentos">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-apartamentos" class="sec-tit" data-aparece>Tres tipos de apartamento</h2>
       <p class="sec-txt">Para dos, para 4 o 6 personas. Los tres con cocina completa, suelo radiante y con la piscina climatizada a unos pasos.</p>
-    </header>
+    </div>
+  </header>
+  <div class="env">
     <div class="aptos">
     <div class="aptos__sel" role="tablist" aria-label="Tipos de apartamento">
       <button type="button" role="tab" id="tab-mirador" aria-controls="apto-mirador" aria-selected="true"><span class="aptos__n">Apartamento</span><span class="aptos__nom"><b>Mirador</b><small>Vistas al mar Cantábrico</small></span></button>
@@ -266,12 +269,16 @@
 </section>
 
 <!-- ============ 3. La piscina climatizada: fotos de 800 px a su tamaño (nunca más anchas) y el texto ============ -->
-<section id="piscina" class="sec piscina" aria-labelledby="t-piscina">
+<section id="piscina" class="sec sec--banda piscina" aria-labelledby="t-piscina">
+  <header class="sec-banda">
+    <div class="env sec-cab">
+      <h2 id="t-piscina" class="sec-tit" data-aparece>La piscina climatizada</h2>
+      <p class="sec-txt">Cubierta, en un pabellón de madera con grandes ventanales al prado. Tumbonas dentro y una terraza fuera.</p>
+    </div>
+  </header>
   <div class="env">
     <div class="piscina__in">
       <div class="piscina__txt">
-        <h2 id="t-piscina" class="sec-tit" data-aparece>La piscina climatizada</h2>
-        <p class="sec-txt">Cubierta, en un pabellón de madera con grandes ventanales al prado. Tumbonas dentro y una terraza fuera.</p>
         <dl class="piscina__datos">
           <div><dt>Agua</dt><dd>Climatizada</dd></div>
           <div><dt>Pabellón</dt><dd>Cubierto, de madera y cristal</dd></div>
@@ -289,12 +296,14 @@
 
 <!-- ============ 4. Por dentro, por estancias: índice fijo que marca la estancia que se ve (con un haz corto), fotos sin
      marco con las alturas igualadas por fila y el visor que abre por NOMBRE de archivo (checklist 11) ============ -->
-<section id="estancias" class="sec estancias-sec" aria-labelledby="t-estancias">
-  <div class="env">
-    <header class="sec-cab">
+<section id="estancias" class="sec sec--banda estancias-sec" aria-labelledby="t-estancias">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-estancias" class="sec-tit" data-aparece>Por dentro</h2>
       <p class="sec-txt">Estancia a estancia, de los tres apartamentos. Debajo de cada foto, de cuál es. Pulsa para verla grande.</p>
-    </header>
+    </div>
+  </header>
+  <div class="env">
     <div class="estancias">
     <nav class="estancias__indice" aria-label="Estancias">
       <ol>
@@ -420,12 +429,14 @@
 
 <!-- ============ 6. Alrededor: distancias SOLO de OSRM (ref/raw/rutas.json → construir.mjs). Sin el fichero, sin cifras.
      El dibujo coloca cada sitio por su longitud y latitud reales; al elegir uno, un haz corto sale de la casa hacia él. ============ -->
-<section id="alrededor" class="sec alrededor" aria-labelledby="t-alrededor">
-  <div class="env">
-    <header class="sec-cab">
+<section id="alrededor" class="sec sec--banda alrededor" aria-labelledby="t-alrededor">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-alrededor" class="sec-tit" data-aparece>Alrededor</h2>
             <p class="sec-txt">El faro y Oviñana, andando. Cudillero queda a 15 min en coche, Luarca a 23 min y el aeropuerto de Asturias a 24 min.</p>
-    </header>
+    </div>
+  </header>
+  <div class="env">
     <div class="alrededor__in" id="alrededor-in">
       <figure class="al-mapa" aria-hidden="true">
         <svg class="al-svg" viewBox="0 0 1000 286" data-casa="560.4,127.3" focusable="false">
@@ -466,11 +477,16 @@
 </section>
 
 <!-- ============ 7. Reseñas: la nota de Google (leída en sensacionrural.es, en su bloque «Reseñas en Google» (4,9 con 269 reseñas el 2026-11-25). No se ha podido abrir la ficha de Google directamente.) y el enlace. Sin cifra exacta de reseñas: «más de 250 reseñas» ============ -->
-<section id="resenas" class="sec resenas" aria-labelledby="t-resenas">
+<section id="resenas" class="sec sec--banda resenas" aria-labelledby="t-resenas">
+  <header class="sec-banda">
+    <div class="env sec-cab">
+      <h2 id="t-resenas" class="sec-tit" data-aparece>Lo que dicen los huéspedes</h2>
+    </div>
+  </header>
   <div class="env resenas__in">
     <p class="resenas__nota" aria-hidden="true"><span class="cifra">4,9</span><span class="resenas__estrellas"><svg class="ico" aria-hidden="true"><use href="#i-estrella"/></svg><svg class="ico" aria-hidden="true"><use href="#i-estrella"/></svg><svg class="ico" aria-hidden="true"><use href="#i-estrella"/></svg><svg class="ico" aria-hidden="true"><use href="#i-estrella"/></svg><svg class="ico" aria-hidden="true"><use href="#i-estrella"/></svg></span></p>
     <div class="resenas__txt">
-      <h2 id="t-resenas" class="sec-tit" data-aparece>4,9 sobre 5 en Google</h2>
+      <p class="resenas__nota-txt">4,9 sobre 5 en Google</p>
       <p class="resenas__dato">Con más de 250 reseñas de huéspedes en su ficha de Google.</p>
       <p><a class="btn btn--oscuro" href="https://www.google.com/maps/search/?api=1&amp;query=Apartamentos%20Las%20Riberas%20Ovi%C3%B1ana%20Cudillero" target="_blank" rel="noopener">Leer las reseñas en Google<span class="vh"> (se abre en otra pestaña)</span></a></p>
     </div>
@@ -478,12 +494,14 @@
 </section>
 
 <!-- ============ 7 bis. Acogida: «pet friendly» y cunas, que la dueña quiere a la vista (antes solo estaban en «En los tres») ============ -->
-<section id="acogida" class="sec acogida" aria-labelledby="t-acogida">
-  <div class="env acogida__in">
-    <header class="acogida__cab">
+<section id="acogida" class="sec sec--banda acogida" aria-labelledby="t-acogida">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-acogida" class="sec-tit" data-aparece>Destino pet friendly</h2>
       <p class="sec-txt">Las mascotas son bienvenidas en los tres apartamentos, y quien viaja con un bebé tiene cunas disponibles.</p>
-    </header>
+    </div>
+  </header>
+  <div class="env acogida__in">
     <ul class="acogida__lista">
       <li><svg class="ico" aria-hidden="true"><use href="#i-huella"/></svg><b>Mascotas bienvenidas</b><span>5 € por noche. Deben comportarse bien y nunca quedarse solas en el apartamento.</span></li>
       <li><svg class="ico" aria-hidden="true"><use href="#i-cuna"/></svg><b>Cunas disponibles</b><span>Para los más pequeños, en los tres apartamentos.</span></li>
@@ -493,12 +511,14 @@
 
 <!-- ============ 8. Reservar: buscador propio (js/reserva.js) que abre su motor REAL (Redforts) en un iframe solo al
      pedirlo, con las fechas por URL (?arrival=…&departure=…). Al lado, las condiciones del motor ============ -->
-<section id="reservar" class="sec reservar" aria-labelledby="t-reservar">
-  <div class="env">
-    <header class="sec-cab">
+<section id="reservar" class="sec sec--banda reservar" aria-labelledby="t-reservar">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-reservar" class="sec-tit" data-aparece>Reserva directamente con nosotros</h2>
       <p class="sec-txt">Te garantizamos el mejor precio. Elige llegada y salida y se abre su motor de reservas con esas fechas.</p>
-    </header>
+    </div>
+  </header>
+  <div class="env">
 <!-- el buscador (js/reserva.js): calendario propio de llegada y salida. Al pulsar «Buscar en su motor» se CREA el
      iframe de su Redforts con ?arrival=AAAA-MM-DD&departure=AAAA-MM-DD (antes no existe). Sin fechas, el motor sin
      parámetros. Redforts no recibe personas por URL: se eligen dentro. -->
@@ -552,10 +572,14 @@
 </section>
 
 <!-- ============ 9. Contacto y mapa (Google Maps sin clave, solo tras pulsar) ============ -->
-<section id="contacto" class="sec contacto" aria-labelledby="t-contacto">
+<section id="contacto" class="sec sec--banda contacto" aria-labelledby="t-contacto">
+  <header class="sec-banda">
+    <div class="env sec-cab">
+      <h2 id="t-contacto" class="sec-tit" data-aparece>Cómo llegar</h2>
+    </div>
+  </header>
   <div class="env contacto__in">
     <div class="contacto__txt">
-      <h2 id="t-contacto" class="sec-tit" data-aparece>Cómo llegar</h2>
       <address class="contacto__dir">Vivigo s/n, Oviñana<br>Cudillero (Asturias)</address>
       <ul class="contacto__lineas">
         <li><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><a class="cifra" href="tel:+34686498264">686 498 264</a></li>
@@ -640,6 +664,14 @@
 </div>
 <!-- fin del MANDO DE MAQUETA -->
 
+<!-- BOTÓN PARA QUE LA DUEÑA ELIJA VIENDO (temporal, quitar al decidir): títulos de sección con banda azul noche o sobre fondo claro -->
+<div class="mando mando--cab" id="mando-cab" role="group" aria-label="Color de los encabezados de sección" hidden>
+  <span class="mando__eti">Títulos</span>
+  <button type="button" data-cab="oscuro" aria-pressed="true">Oscuros</button>
+  <button type="button" data-cab="claro" aria-pressed="false">Claros</button>
+</div>
+<!-- fin del botón de los títulos -->
+
 <!-- visor de fotos (se abre por el NOMBRE de la foto) -->
 <dialog class="visor" id="visor" aria-label="Foto ampliada">
   <figure class="visor__fig">
@@ -659,6 +691,6 @@
 <script src="js/lugar.js?v=0adaf7a7" defer></script>
 <!-- la web -->
 <script src="js/reserva.js?v=458234dd" defer></script>
-<script src="js/main.js?v=b6e15993" defer></script>
+<script src="js/main.js?v=fdf8fe3e" defer></script>
 </body>
 </html>

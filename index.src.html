@@ -45,12 +45,14 @@
 <!-- ============ 2. Tres apartamentos: un selector (el elegido lo marca un haz corto) y la ficha con cifras grandes, lo
      propio de cada uno con icono propio y «Ver fechas de este». Debajo, lo que tienen los tres, una sola vez. Sin JS (y
      en la sobria) se ven las tres fichas seguidas. Datos: data/riberas.json → construir.mjs ============ -->
-<section id="apartamentos" class="sec apartamentos" aria-labelledby="t-apartamentos">
-  <div class="env">
-    <header class="sec-cab">
+<section id="apartamentos" class="sec sec--banda apartamentos" aria-labelledby="t-apartamentos">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-apartamentos" class="sec-tit" data-aparece>Tres tipos de apartamento</h2>
       <p class="sec-txt">Para dos, para 4 o 6 personas. Los tres con cocina completa, suelo radiante y con la piscina climatizada a unos pasos.</p>
-    </header>
+    </div>
+  </header>
+  <div class="env">
 <!--apartamentos-->
 <!--vistazo-->
 <!--comunes-->
@@ -58,7 +60,8 @@
 </section>
 
 <!-- ============ 3. La piscina climatizada: fotos de 800 px a su tamaño (nunca más anchas) y el texto ============ -->
-<section id="piscina" class="sec piscina" aria-labelledby="t-piscina">
+<section id="piscina" class="sec sec--banda piscina" aria-labelledby="t-piscina">
+<!--piscina-banda-->
   <div class="env">
 <!--piscina-->
   </div>
@@ -66,12 +69,14 @@
 
 <!-- ============ 4. Por dentro, por estancias: índice fijo que marca la estancia que se ve (con un haz corto), fotos sin
      marco con las alturas igualadas por fila y el visor que abre por NOMBRE de archivo (checklist 11) ============ -->
-<section id="estancias" class="sec estancias-sec" aria-labelledby="t-estancias">
-  <div class="env">
-    <header class="sec-cab">
+<section id="estancias" class="sec sec--banda estancias-sec" aria-labelledby="t-estancias">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-estancias" class="sec-tit" data-aparece>Por dentro</h2>
       <p class="sec-txt">Estancia a estancia, de los tres apartamentos. Debajo de cada foto, de cuál es. Pulsa para verla grande.</p>
-    </header>
+    </div>
+  </header>
+  <div class="env">
 <!--estancias-->
   </div>
 </section>
@@ -94,12 +99,14 @@
 
 <!-- ============ 6. Alrededor: distancias SOLO de OSRM (ref/raw/rutas.json → construir.mjs). Sin el fichero, sin cifras.
      El dibujo coloca cada sitio por su longitud y latitud reales; al elegir uno, un haz corto sale de la casa hacia él. ============ -->
-<section id="alrededor" class="sec alrededor" aria-labelledby="t-alrededor">
-  <div class="env">
-    <header class="sec-cab">
+<section id="alrededor" class="sec sec--banda alrededor" aria-labelledby="t-alrededor">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-alrededor" class="sec-tit" data-aparece>Alrededor</h2>
       <!--alrededor-txt-->
-    </header>
+    </div>
+  </header>
+  <div class="env">
 <!--alrededor-->
   </div>
 </section>
@@ -110,21 +117,27 @@
 
 <!-- ============ 8. Reservar: buscador propio (js/reserva.js) que abre su motor REAL (Redforts) en un iframe solo al
      pedirlo, con las fechas por URL (?arrival=…&departure=…). Al lado, las condiciones del motor ============ -->
-<section id="reservar" class="sec reservar" aria-labelledby="t-reservar">
-  <div class="env">
-    <header class="sec-cab">
+<section id="reservar" class="sec sec--banda reservar" aria-labelledby="t-reservar">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-reservar" class="sec-tit" data-aparece>Reserva directamente con nosotros</h2>
       <p class="sec-txt">Te garantizamos el mejor precio. Elige llegada y salida y se abre su motor de reservas con esas fechas.</p>
-    </header>
+    </div>
+  </header>
+  <div class="env">
 <!--parte:partes/reserva.html-->
   </div>
 </section>
 
 <!-- ============ 9. Contacto y mapa (Google Maps sin clave, solo tras pulsar) ============ -->
-<section id="contacto" class="sec contacto" aria-labelledby="t-contacto">
+<section id="contacto" class="sec sec--banda contacto" aria-labelledby="t-contacto">
+  <header class="sec-banda">
+    <div class="env sec-cab">
+      <h2 id="t-contacto" class="sec-tit" data-aparece>Cómo llegar</h2>
+    </div>
+  </header>
   <div class="env contacto__in">
     <div class="contacto__txt">
-      <h2 id="t-contacto" class="sec-tit" data-aparece>Cómo llegar</h2>
       <address class="contacto__dir">Vivigo s/n, Oviñana<br>Cudillero (Asturias)</address>
       <ul class="contacto__lineas">
         <li><svg class="ico" aria-hidden="true"><use href="#i-tel"/></svg><a class="cifra" href="tel:+34686498264">686 498 264</a></li>

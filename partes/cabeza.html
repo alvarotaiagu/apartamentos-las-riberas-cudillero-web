@@ -12,6 +12,7 @@
   try {
     var q = new URLSearchParams(location.search);
     if (q.has('sin-webgl')) h.classList.add('sin-webgl');
+    if (q.get('cab') === 'claro') h.classList.add('cab-claro');   /* títulos de sección sobre fondo claro (botón «Títulos») */
     // MANDO DE MAQUETA (no viaja al cliente): solo con ?revision
     if (q.has('revision')) {
       h.classList.add('revision');

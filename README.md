@@ -186,6 +186,15 @@ No lleva mando de paleta: es una web de un negocio real con su marca (como Amaic
 4. Si ya no hace falta la tabla de la sobria: quitar `.replace('<!--vistazo-->', vistazo)` y el `<!--vistazo-->`.
 5. `node construir.mjs && node verificar.mjs` (el bloque 1 comprueba esta receta sobre copias en memoria).
 
+## Botón «Títulos» (temporal, 2026-12-14)
+
+Abajo a la derecha, siempre visible (se aparta mientras está el aviso de cookies): **Oscuros / Claros**. María decide
+viendo si los títulos de sección van sobre una banda azul noche (`.sec-banda`) o sobre el fondo de su sección, como antes.
+Solo pone la clase `cab-claro` en `<html>`; la elección va en la dirección (`?cab=claro`) para poder enviarla. Al decidir,
+quitarlo: `<div id="mando-cab">` de `partes/pie.html`, el bloque «16 bis» de `js/main.js`, la línea `cab-claro` de
+`partes/cabeza.html` y `.mando--cab`; y la parte `.cab-claro` de `css/estilos.css` si se queda oscuro (o las bandas
+enteras si se queda claro). `comprobar-pintado.mjs` se pasa con `--ignorar "#mando-cab"` mientras exista.
+
 ## Lo que no se negocia (y su prueba en `verificar.mjs`)
 
 Checklist de webs desde cero, para las piezas que lleva: menú móvil a 100dvh dentro de la cabecera con blur (bloque 10),

@@ -126,14 +126,18 @@ ${D.comunes.map((r) => `        <li>${ico(r.icono)}<b>${esc(r.nombre)}</b>${r.de
     </div>`;
 
 /* ---------- piscina ---------- */
+const piscinaBanda = () => `  <header class="sec-banda">
+    <div class="env sec-cab">
+      <h2 id="t-piscina" class="sec-tit" data-aparece>${esc(D.piscina.titulo)}</h2>
+      <p class="sec-txt">${esc(D.piscina.texto)}</p>
+    </div>
+  </header>`;
 function piscina() {
   const P = D.piscina;
   const [g, ...p] = P.fotos;
   const fig = (f, cl, sizes) => `        <figure class="${cl}"><button type="button" class="foto-btn" data-visor="${f.n}" data-grupo="piscina" aria-label="Ver más grande: ${esc(f.alt)}"><img data-foto="${f.n}" alt="${esc(f.alt)}" sizes="${sizes}"></button></figure>`;
   return `    <div class="piscina__in">
       <div class="piscina__txt">
-        <h2 id="t-piscina" class="sec-tit" data-aparece>${esc(P.titulo)}</h2>
-        <p class="sec-txt">${esc(P.texto)}</p>
         <dl class="piscina__datos">
           <div><dt>Agua</dt><dd>Climatizada</dd></div>
           <div><dt>Pabellón</dt><dd>Cubierto, de madera y cristal</dd></div>
@@ -179,12 +183,14 @@ function acogida() {
   const A = D.acogida;
   if (!A) return '';
   return `<!-- ============ 7 bis. Acogida: «pet friendly» y cunas, que la dueña quiere a la vista (antes solo estaban en «En los tres») ============ -->
-<section id="acogida" class="sec acogida" aria-labelledby="t-acogida">
-  <div class="env acogida__in">
-    <header class="acogida__cab">
+<section id="acogida" class="sec sec--banda acogida" aria-labelledby="t-acogida">
+  <header class="sec-banda">
+    <div class="env sec-cab">
       <h2 id="t-acogida" class="sec-tit" data-aparece>${esc(A.titulo)}</h2>
       <p class="sec-txt">${esc(A.texto)}</p>
-    </header>
+    </div>
+  </header>
+  <div class="env acogida__in">
     <ul class="acogida__lista">
 ${A.items.map((r) => `      <li>${ico(r.icono)}<b>${esc(r.nombre)}</b><span>${esc(r.detalle)}</span></li>`).join('\n')}
     </ul>
@@ -197,11 +203,16 @@ function resenas() {
   const R = D.resenas;
   if (!R) return '';
   return `<!-- ============ 7. Reseñas: la nota de Google (leída en ${esc(R.leida)}) y el enlace. Sin cifra exacta de reseñas: «${esc(R.recuentoTexto)}» ============ -->
-<section id="resenas" class="sec resenas" aria-labelledby="t-resenas">
+<section id="resenas" class="sec sec--banda resenas" aria-labelledby="t-resenas">
+  <header class="sec-banda">
+    <div class="env sec-cab">
+      <h2 id="t-resenas" class="sec-tit" data-aparece>Lo que dicen los huéspedes</h2>
+    </div>
+  </header>
   <div class="env resenas__in">
     <p class="resenas__nota" aria-hidden="true"><span class="cifra">${esc(R.nota)}</span><span class="resenas__estrellas">${ico('estrella').repeat(5)}</span></p>
     <div class="resenas__txt">
-      <h2 id="t-resenas" class="sec-tit" data-aparece>${esc(R.nota)} sobre ${esc(R.sobre)} en Google</h2>
+      <p class="resenas__nota-txt">${esc(R.nota)} sobre ${esc(R.sobre)} en Google</p>
       <p class="resenas__dato">Con ${esc(R.recuentoTexto)} de huéspedes en su ficha de Google.</p>
       <p><a class="btn btn--oscuro" href="${esc(R.enlace)}" target="_blank" rel="noopener">Leer las reseñas en Google<span class="vh"> (se abre en otra pestaña)</span></a></p>
     </div>
@@ -312,6 +323,7 @@ for (const src of fuentes) {
     .replace('<!--apartamentos-->', apartamentos)
     .replace('<!--vistazo-->', vistazo)
     .replace('<!--comunes-->', comunes)
+    .replace('<!--piscina-banda-->', piscinaBanda)
     .replace('<!--piscina-->', piscina)
     .replace('<!--estancias-->', estancias)
     .replace('<!--resenas-->', resenas)
