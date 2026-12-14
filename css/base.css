@@ -13,6 +13,7 @@
      noche   #0E1C2A  el texto y los campos oscuros (la portada de noche, el lugar, el pie)
    ===================================================================== */
 :root {
+  --h1: 1svh;   /* 1 % del alto de pantalla: la cabecera lo pone en px y quieto (barras del iPhone); esto es solo el respaldo */
   --bruma: #EEF3F6;
   --niebla: #DCE6EC;
   --marino: #2D475E;

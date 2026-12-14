@@ -26,7 +26,7 @@
 .legal-pie a { padding: .5rem 0; }
 @media (max-width: 559px) { .legal dl { grid-template-columns: 1fr; } .legal dd { margin-bottom: .5rem; } }
 /* 404: el faro con su haz que no alumbra nada */
-.no-hay { background: var(--noche); color: var(--claro); --foco: var(--luz); min-height: 100svh; display: grid; place-items: center; overflow-x: clip; }
+.no-hay { background: var(--noche); color: var(--claro); --foco: var(--luz); min-height: calc(100 * var(--h1)); display: grid; place-items: center; overflow-x: clip; }
 .no { width: min(100% - 2 * var(--gutter), 40rem); padding: 3rem 0; }
 .no__faro { position: relative; display: inline-block; }
 .no__faro img { position: relative; width: 110px; height: auto; }

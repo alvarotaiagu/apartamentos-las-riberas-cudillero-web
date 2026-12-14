@@ -29,10 +29,10 @@
 
 /* ---------- el recorrido: una pista alta con el escenario fijado ---------- */
 .lugar[data-modulo] .lugar__pista { position: relative; display: none; }
-.lugar[data-modulo][data-modo="3d"] .lugar__pista { display: block; height: 480vh; height: 480svh; }
+.lugar[data-modulo][data-modo="3d"] .lugar__pista { display: block; height: calc(480 * var(--h1)); }
 .lugar[data-modulo] .lugar__escenario {                     /* --lugar-arriba: alto de una cabecera fija de Web, si la hay */
   position: sticky; top: var(--lugar-arriba, 0px);
-  height: calc(100vh - var(--lugar-arriba, 0px)); height: calc(100svh - var(--lugar-arriba, 0px)); min-height: 420px;
+  height: calc(100 * var(--h1) - var(--lugar-arriba, 0px)); min-height: 420px;
   overflow: hidden; isolation: isolate;
   background: var(--superficie, var(--l-fondo));
 }
@@ -77,7 +77,7 @@
 /* las cuatro paradas, abajo, con un punto de luz como índice */
 .lugar[data-modulo] .lugar__paradas {
   position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; margin: 0;
-  padding: clamp(48px, 9vh, 96px) clamp(16px, 4vw, 56px) clamp(52px, 8vh, 72px);
+  padding: clamp(48px, calc(9 * var(--h1)), 96px) clamp(16px, 4vw, 56px) clamp(52px, calc(8 * var(--h1)), 72px);
   list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 2vw, 28px);
   background: linear-gradient(to top, color-mix(in oklab, var(--l-fondo) 84%, transparent), color-mix(in oklab, var(--l-fondo) 0%, transparent));
   pointer-events: none;
@@ -191,7 +191,7 @@
   .lugar[data-modulo] .lugar__marco { aspect-ratio: 16 / 9; }
 }
 @media (max-width: 820px) {
-  .lugar[data-modulo][data-modo="3d"] .lugar__pista { height: 440vh; height: 440svh; }
+  .lugar[data-modulo][data-modo="3d"] .lugar__pista { height: calc(440 * var(--h1)); }
   .lugar[data-modulo] .lugar__paradas { grid-template-columns: 1fr; padding-bottom: 88px; }
   .lugar[data-modulo] .lugar__paradas li:not(.es-actual) { display: none; }
   .lugar[data-modulo] .lugar__paradas span { max-width: none; }

@@ -394,6 +394,7 @@
     clearTimeout(tRes);
     tRes = setTimeout(() => {
       anchoVista = innerWidth; altoVista = innerHeight;
+      raiz.style.setProperty('--h1', (altoVista / 100).toFixed(2) + 'px');   // ver la cabecera del HTML: el alto, quieto con las barras
       document.dispatchEvent(new CustomEvent('riberas:resize'));
       alScroll();
       ponerMarco();

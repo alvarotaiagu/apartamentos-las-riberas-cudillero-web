@@ -3,6 +3,8 @@
 (function (d) {
   var h = d.documentElement;
   h.classList.add('js');
+  // 1 % del alto en px, UNA vez (y de nuevo solo al girar, en el script principal): las unidades vh/svh se mueven con las barras del iPhone
+  h.style.setProperty('--h1', (innerHeight / 100).toFixed(2) + 'px');
   window.LasRiberas = window.LasRiberas || {};
   // al recargar, Chrome devuelve la página a media altura: se entra siempre arriba, salvo con un #ancla
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch (e) {}

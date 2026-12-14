@@ -51,7 +51,7 @@ body.menu .cab { color: var(--claro); background: transparent; box-shadow: none;
 
 /* =====================================================================
    1. PORTADA «La luz del día» (la A que eligió la dueña, con el cambio de luz que pidió el 2026-12-14; sin faro)
-   Una escena de 100svh. Capas, de atrás adelante: cielo (0: degradado con el sol real de Oviñana, estrellas, resplandor y
+   Una escena de alto completo (100 × --h1). Capas, de atrás adelante: cielo (0: degradado con el sol real de Oviñana, estrellas, resplandor y
    sol), velo (2), fachada (3: la foto, su copia dorada para la luz rasante y las ventanas que se encienden de noche),
    titular (4) y reloj (5, lo crea js/portada.js). Variables que pone el JS: --c0..--c3 (cielo), --n (noche 0..1), --d (luz
    dorada 0..1), --v (ventanas), --sol-x, --sol-sube, --sol-o, --luz-dir, --foto-top y --horiz. Sin JS (y con movimiento
@@ -59,7 +59,7 @@ body.menu .cab { color: var(--claro); background: transparent; box-shadow: none;
    el JS solo la baja si el texto la alcanzaría.
    ===================================================================== */
 .portada { position: relative; color: var(--claro); --foco: var(--luz); }
-.portada__escena { position: relative; height: 100svh; min-height: 560px; overflow: hidden; touch-action: pan-y; isolation: isolate;
+.portada__escena { position: relative; height: calc(100 * var(--h1)); min-height: 560px; overflow: hidden; touch-action: pan-y; isolation: isolate;
   --c0: #23425C; --c1: #3E6684; --c2: #86B4CC; --c3: #CFE6EE;
   --n: 0; --d: 0; --v: 0; --sol-o: 0; --sol-x: 70%; --sol-sube: 0px; --luz-dir: 90deg;
   --foto-w: max(100vw, 1180px); --foto-h: calc(var(--foto-w) * .5151); --foco-x: .56;
@@ -93,13 +93,13 @@ body.menu .cab { color: var(--claro); background: transparent; box-shadow: none;
 .portada__velo { position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: radial-gradient(80% 62% at 12% 38%, color-mix(in oklab, var(--noche) calc(30% + var(--d) * 22%), transparent), transparent 74%); }
 
-.portada__texto { position: absolute; z-index: 4; left: var(--gutter); top: calc(var(--cabecera) + clamp(.8rem, 4.4svh, 3.2rem)); width: min(100% - 2 * var(--gutter), 68rem); }
+.portada__texto { position: absolute; z-index: 4; left: var(--gutter); top: calc(var(--cabecera) + clamp(.8rem, calc(4.4 * var(--h1)), 3.2rem)); width: min(100% - 2 * var(--gutter), 68rem); }
 .portada__tit { font-size: clamp(2.9rem, 1.1rem + 7.2vw, 9.2rem); font-weight: 600; line-height: .93; letter-spacing: -.045em;
   color: color-mix(in oklab, var(--bruma) 88%, var(--ola)); }
 .portada__pre { display: block; margin-bottom: .95rem; font: 500 clamp(.98rem, .92rem + .3vw, 1.2rem)/1.2 var(--letra-texto); letter-spacing: .01em; color: var(--claro); }
 .portada__l { display: block; padding-bottom: .04em; }
-.portada__sub { max-width: 34rem; margin-top: clamp(1.1rem, 2.6svh, 1.8rem); font-size: clamp(1.02rem, .97rem + .3vw, 1.24rem); line-height: 1.5; color: var(--claro); text-shadow: 0 1px 14px color-mix(in oklab, var(--noche) 50%, transparent); }
-.portada__acc { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.2rem, 3svh, 2rem); }
+.portada__sub { max-width: 34rem; margin-top: clamp(1.1rem, calc(2.6 * var(--h1)), 1.8rem); font-size: clamp(1.02rem, .97rem + .3vw, 1.24rem); line-height: 1.5; color: var(--claro); text-shadow: 0 1px 14px color-mix(in oklab, var(--noche) 50%, transparent); }
+.portada__acc { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: clamp(1.2rem, calc(3 * var(--h1)), 2rem); }
 
 /* left: centrada en el foco, pero sin dejar nunca un hueco a los lados (la foto, siempre de borde a borde) */
 .portada__foto { position: absolute; z-index: 3; width: var(--foto-w); height: var(--foto-h); left: clamp(calc(100% - var(--foto-w)), calc(50% - var(--foco-x) * var(--foto-w)), 0px); top: var(--foto-top); pointer-events: none; }
@@ -141,11 +141,15 @@ body.menu .cab { color: var(--claro); background: transparent; box-shadow: none;
   .portada__escena { --foto-w: 260vw; --foco-x: .62; }
   .portada__velo { background: linear-gradient(180deg, color-mix(in oklab, var(--noche) 28%, transparent), transparent 62%); }
   .portada__sub { max-width: 100%; }
-  .portada__instr { padding: .55rem .9rem .6rem; gap: .1rem .7rem; }
-  .portada__hora { font-size: 1.3rem; }
-  .portada__dia { width: 96px; }
-  .portada__estado { font-size: .78rem; }
+  /* el reloj en el móvil: una pastilla de una línea (hora y barra) arriba a la derecha, en el cielo, a la altura de «Apartamentos rurales»:
+     nada encima de la casa (en un iPhone SE a la casa le quedan ~140 px) */
+  .portada__reloj { top: calc(var(--cabecera) + clamp(.8rem, calc(4.4 * var(--h1)), 3.2rem) - 6px); bottom: auto; }
+  .portada__instr { grid-template-columns: auto auto; gap: 0 .6rem; padding: .3rem .75rem; border-radius: 999px; max-width: none; }
+  .portada__hora { font-size: 1.05rem; }
+  .portada__dia { width: 52px; }
+  .portada__estado { display: none; }
 }
+@media (max-width: 359px) { .portada__instr { padding: .3rem .6rem; gap: 0 .45rem; } .portada__hora { font-size: .95rem; } .portada__dia { width: 30px; } }
 
 /* =====================================================================
    SECCIONES COMUNES
@@ -385,14 +389,14 @@ picture[data-real] img { max-width: 800px; }
 .motor__vacio { display: flex; align-items: center; gap: 1.2rem; padding: 1.6rem 1.4rem; border: 1px dashed color-mix(in oklab, var(--noche) 40%, var(--bruma)); border-radius: var(--radio); color: var(--texto-suave); }
 .motor__estado { margin-top: .8rem; font-weight: 600; min-height: 1.6em; }
 .motor__estado:empty { display: none; }
-.motor__iframe { display: block; width: 100%; height: clamp(700px, 92svh, 1040px); border: 0; border-radius: var(--radio); background: #fff; box-shadow: 0 0 0 1px var(--linea); }
+.motor__iframe { display: block; width: 100%; height: clamp(700px, calc(92 * var(--h1)), 1040px); border: 0; border-radius: var(--radio); background: #fff; box-shadow: 0 0 0 1px var(--linea); }
 .motor.esta-cargando .motor__iframe { opacity: .55; }
 .motor__fuera { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1.2rem; margin-top: .9rem; font-size: .97rem; }
 .motor__fuera a { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem 0; font-weight: 600; }
 .motor__fuera .ico { width: 20px; height: 20px; }
 .motor__nota { color: var(--texto-suave); font-size: .9rem; }
 @media (max-width: 999px) { .reservar__rejilla { grid-template-columns: 1fr; grid-template-areas: 'real' 'busca' 'motor' 'cond'; } }
-@media (max-width: 599px) { .motor__iframe { height: clamp(640px, 88svh, 900px); } .busca__noches { margin-left: 0; width: 100%; } .real { align-items: flex-start; } }
+@media (max-width: 599px) { .motor__iframe { height: clamp(640px, calc(88 * var(--h1)), 900px); } .busca__noches { margin-left: 0; width: 100%; } .real { align-items: flex-start; } }
 
 /* =====================================================================
    9. CONTACTO Y MAPA
@@ -455,7 +459,7 @@ picture[data-real] img { max-width: 800px; }
 .visor[open] { display: grid; place-items: center; }
 .visor__fig { display: grid; justify-items: center; gap: .8rem; max-width: min(94vw, 1500px); padding: 3.5rem 4.5rem 1.2rem; }
 /* nunca más grande que la foto: width auto sobre su tamaño real (las de 800 px, a 800 como mucho) */
-.visor__fig img { max-height: calc(100svh - 9rem); width: auto; height: auto; max-width: 100%; object-fit: contain; border-radius: 6px; }
+.visor__fig img { max-height: calc(100 * var(--h1) - 9rem); width: auto; height: auto; max-width: 100%; object-fit: contain; border-radius: 6px; }
 .visor__fig figcaption { font-size: .95rem; color: var(--claro-suave); text-align: center; pointer-events: none; }
 .visor__n { margin-left: .6rem; }
 .visor__btn, .visor__cerrar { position: fixed; width: 52px; height: 52px; display: grid; place-items: center; border: 1px solid var(--linea-clara); border-radius: 50%; background: color-mix(in oklab, var(--noche) 70%, transparent); color: var(--claro); cursor: pointer; z-index: 2; }
